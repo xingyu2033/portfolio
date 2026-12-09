@@ -1,0 +1,2512 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <!-- iOS 與 Android 深度適配 Viewport：支援瀏海/動態島安全區域與無障礙縮放 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  
+  <!-- iOS Safari & Android Chrome 專屬 Web App 與狀態列整合 -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="羅星宇作品集">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#0a0f1d">
+  <meta name="format-detection" content="telephone=no">
+  
+  <title>羅星宇 (Luo Xing-Yu) | 君毅高中 · 資訊技術與多媒體自主學習作品集</title>
+  
+  <!-- Google Fonts: Inter, JetBrains Mono, Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;500;700;800&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cyberDark: '#0a0f1d',
+            cyberCard: 'rgba(15, 23, 42, 0.72)',
+            neonCyan: '#00f2fe',
+            techBlue: '#4facfe',
+            techPurple: '#8b5cf6',
+            mcGold: '#FFAA00',
+            mcAqua: '#55FFFF',
+            mcLightPurple: '#FF55FF',
+            mcRed: '#FF5555',
+            mcGreen: '#55FF55',
+            mcDarkGreen: '#00AA00',
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          animation: {
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'spin-slow': 'spin 20s linear infinite',
+            'spin-reverse-slow': 'spinReverse 26s linear infinite',
+          },
+          keyframes: {
+            spinReverse: {
+              '0%': { transform: 'rotate(360deg)' },
+              '100%': { transform: 'rotate(0deg)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ====================================================================
+       全域基礎重置：使用 overflow-x: clip 確保 Windows / 瀏覽器原生
+       滑鼠中鍵按下移動自動捲動（Autoscroll）完全順暢無阻
+       ==================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+      background-color: #0a0f1d;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+      background-color: #0a0f1d;
+    }
+
+    /* 桌機自訂捲軸 */
+    @media (min-width: 768px) {
+      ::-webkit-scrollbar {
+        width: 7px;
+        height: 7px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0a0f1d;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: linear-gradient(180deg, #00f2fe 0%, #4facfe 50%, #8b5cf6 100%);
+        border-radius: 4px;
+      }
+    }
+
+    /* 動態視窗高度 (100dvh 防止 iOS Safari / Android Chrome 工具列伸縮跳動) */
+    .min-h-dvh-hero {
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    /* ====================================================================
+       iOS Safari / Android 安全區域 (Safe Area Insets) 適配
+       ==================================================================== */
+    .safe-header {
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-left: env(safe-area-inset-left, 0px);
+      padding-right: env(safe-area-inset-right, 0px);
+    }
+
+    .safe-drawer {
+      top: calc(4rem + env(safe-area-inset-top, 0px));
+      padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+      padding-left: calc(1rem + env(safe-area-inset-left, 0px));
+      padding-right: calc(1rem + env(safe-area-inset-right, 0px));
+    }
+
+    .safe-footer {
+      padding-bottom: calc(2.25rem + env(safe-area-inset-bottom, 0px));
+      padding-left: calc(1rem + env(safe-area-inset-left, 0px));
+      padding-right: calc(1rem + env(safe-area-inset-right, 0px));
+    }
+
+    .safe-back-to-top {
+      right: calc(1rem + env(safe-area-inset-right, 0px));
+      bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* ====================================================================
+       Apple HIG & Material Design 觸控熱區與消除 300ms 延遲
+       ==================================================================== */
+    .touch-target {
+      min-height: 44px;
+      min-width: 44px;
+      touch-action: manipulation;
+    }
+
+    button, a, input {
+      touch-action: manipulation;
+    }
+
+    /* 毛玻璃面板 (rgba(15, 23, 42, 0.72) + blur(12px)) */
+    .glass-panel {
+      background-color: rgba(15, 23, 42, 0.72);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+
+    /* 背景科技網格 */
+    .cyber-grid-bg {
+      background-image: 
+        radial-gradient(circle at 50% 50%, rgba(0, 242, 254, 0.05) 1px, transparent 1px),
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 36px 36px, 72px 72px, 72px 72px;
+    }
+
+    /* Hero 專屬科技透視網格（解決畫面空曠感，強化深邃空間層次） */
+    .hero-perspective-grid {
+      background-image:
+        linear-gradient(to right, rgba(0, 242, 254, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(79, 172, 254, 0.08) 1px, transparent 1px);
+      background-size: 44px 44px;
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 35%, transparent 100%);
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 35%, transparent 100%);
+    }
+
+    /* 儀表板即時跳動效能波形動畫 */
+    @keyframes wavePulse {
+      0%, 100% { transform: scaleY(0.35); opacity: 0.65; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+    .telemetry-bar {
+      transform-origin: bottom;
+      animation: wavePulse 1.3s ease-in-out infinite;
+    }
+
+    /* 霓虹發光文字 */
+    .glow-text-cyan {
+      text-shadow: 0 0 18px rgba(0, 242, 254, 0.55), 0 0 38px rgba(79, 172, 254, 0.25);
+    }
+
+    /* ====================================================================
+       3D 滑鼠傾斜與流光毛玻璃卡片 (3D Tilt Cards)
+       ==================================================================== */
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.18s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+      position: relative;
+      will-change: transform;
+    }
+
+    .tilt-card::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: radial-gradient(420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(0, 242, 254, 0.78), rgba(139, 92, 246, 0.35), transparent 65%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .tilt-card:hover::before {
+        opacity: 1;
+      }
+    }
+
+    /* 純觸控螢幕（iOS / Android）原生按壓微縮回饋 */
+    @media (hover: none) and (pointer: coarse) {
+      .tilt-card {
+        transform: none !important;
+        transition: transform 0.15s ease, border-color 0.2s ease;
+      }
+      .tilt-card:active {
+        transform: scale(0.985) !important;
+      }
+    }
+
+    /* Minecraft 遊戲原版陰影與稱號底框 */
+    .mc-shadow {
+      text-shadow: 1.2px 1.2px 0 #000000;
+    }
+    .mc-nametag {
+      background-color: rgba(8, 12, 22, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    /* 打字機游標 */
+    .typing-cursor {
+      display: inline-block;
+      width: 3px;
+      height: 1.15em;
+      vertical-align: middle;
+      background-color: #00f2fe;
+      animation: blink 0.9s infinite;
+      box-shadow: 0 0 8px #00f2fe;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* 終端機掃描線與平滑捲動 */
+    .terminal-scanlines {
+      background: linear-gradient(
+        to bottom,
+        rgba(255,255,255,0),
+        rgba(255,255,255,0) 50%,
+        rgba(0, 242, 254, 0.025) 50%,
+        rgba(0, 242, 254, 0.025)
+      );
+      background-size: 100% 4px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* 雙態漢堡選單線條動畫 */
+    .hamburger-line {
+      transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease;
+      transform-origin: center;
+    }
+    .menu-open .line-1 {
+      transform: translateY(6px) rotate(45deg);
+    }
+    .menu-open .line-2 {
+      opacity: 0;
+    }
+    .menu-open .line-3 {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+  </style>
+</head>
+
+<body class="bg-[#0a0f1d] text-slate-200 font-sans selection:bg-cyan-500/30 selection:text-cyan-200 relative min-h-screen">
+
+  <!-- 背景互動科技粒子 Canvas -->
+  <canvas id="bg-canvas" class="fixed inset-0 pointer-events-none z-0 opacity-85"></canvas>
+
+  <!-- 科技格線疊層 -->
+  <div class="fixed inset-0 cyber-grid-bg pointer-events-none z-0"></div>
+
+  <!-- 環境霓虹光暈 -->
+  <div class="fixed top-10 left-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none z-0 animate-pulse-slow"></div>
+  <div class="fixed bottom-12 right-1/4 w-80 sm:w-[28rem] h-80 sm:h-[28rem] bg-purple-600/10 rounded-full blur-3xl pointer-events-none z-0 animate-pulse-slow"></div>
+
+  <!-- ====================================================================
+       頂部固定導覽列 + 霓虹漸層閱讀進度條 (Scroll Progress Bar)
+       ==================================================================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-[#0a0f1d]/85 border-b border-cyan-500/15 safe-header transition-all duration-300" style="-webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      
+      <!-- 左側品牌標誌：羅星宇 | Portfolio（帶霓虹發光圓點） -->
+      <a href="#hero" class="touch-target group flex items-center gap-2.5 sm:gap-3">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-cyan-400 via-blue-500 to-purple-500 p-[1px] flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:shadow-cyan-400/40 transition shrink-0">
+          <div class="w-full h-full bg-[#0a0f1d] rounded-lg flex items-center justify-center">
+            <span class="font-mono font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-purple-400 text-sm">LY</span>
+          </div>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-sm font-bold tracking-wider text-slate-100 group-hover:text-cyan-300 transition flex items-center gap-2">
+            <span>羅星宇 <span class="text-cyan-400 font-mono text-xs">| Portfolio</span></span>
+            <span class="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#00f2fe] animate-pulse"></span>
+          </span>
+          <span class="text-[10px] text-slate-400 font-mono tracking-tight">君毅高中 · 自主學習作品集</span>
+        </div>
+      </a>
+
+      <!-- 桌機版水平快速定位錨點 -->
+      <nav class="hidden md:flex items-center gap-4 lg:gap-5 text-sm font-medium">
+        <a href="#about" class="touch-target px-2 text-slate-300 hover:text-cyan-300 transition flex items-center gap-1.5">
+          <i class="fa-solid fa-user-astronaut text-cyan-400 text-xs"></i> 關於我
+        </a>
+        <a href="#traits" class="touch-target px-2 text-slate-300 hover:text-cyan-300 transition flex items-center gap-1.5">
+          <i class="fa-solid fa-microchip text-blue-400 text-xs"></i> 核心特質
+        </a>
+        <a href="#workflow-analytics" class="touch-target px-2 text-slate-300 hover:text-cyan-300 transition flex items-center gap-1.5">
+          <i class="fa-solid fa-chart-column text-cyan-300 text-xs"></i> 工作流統計
+        </a>
+        <a href="#terminal" class="touch-target px-2 text-slate-300 hover:text-cyan-300 transition flex items-center gap-1.5">
+          <i class="fa-solid fa-terminal text-emerald-400 text-xs"></i> 互動終端機
+        </a>
+        <a href="#future" class="touch-target px-2 text-slate-300 hover:text-cyan-300 transition flex items-center gap-1.5">
+          <i class="fa-solid fa-rocket text-purple-400 text-xs"></i> 未來展望
+        </a>
+        <a href="#interests" class="touch-target px-2 text-slate-400 hover:text-amber-300 transition flex items-center gap-1.5 text-xs font-mono">
+          <i class="fa-solid fa-gamepad text-amber-400/80 text-xs"></i> 興趣延伸
+        </a>
+      </nav>
+
+      <!-- 右側中鍵捲動提示與手機版漢堡選單按鈕 -->
+      <div class="flex items-center gap-2.5">
+        <span class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-900/80 border border-slate-800 text-[11px] font-mono text-slate-400">
+          <i class="fa-solid fa-computer-mouse text-cyan-400"></i> 滾輪 / 中鍵自由瀏覽
+        </span>
+        <button id="mobile-menu-btn" type="button" aria-label="開啟或關閉導覽選單" aria-expanded="false" class="touch-target md:hidden w-11 h-11 rounded-xl border border-slate-700/90 bg-slate-900/90 text-slate-200 hover:border-cyan-400/60 flex flex-col items-center justify-center gap-[4px] transition">
+          <span class="hamburger-line line-1 w-5 h-[2px] bg-cyan-300 rounded-full block"></span>
+          <span class="hamburger-line line-2 w-5 h-[2px] bg-slate-200 rounded-full block"></span>
+          <span class="hamburger-line line-3 w-5 h-[2px] bg-purple-400 rounded-full block"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 頂部霓虹漸層閱讀進度條 -->
+    <div class="w-full h-[2.5px] bg-slate-900/90 overflow-hidden">
+      <div id="scroll-progress-bar" class="h-full w-0 bg-gradient-to-r from-[#00f2fe] via-[#4facfe] to-[#8b5cf6] shadow-[0_0_10px_rgba(0,242,254,0.8)] transition-[width] duration-75 ease-out"></div>
+    </div>
+  </header>
+
+  <!-- 手機版背景點擊遮罩層 -->
+  <div id="mobile-backdrop" class="fixed inset-0 bg-slate-950/75 z-40 hidden opacity-0 transition-opacity duration-300 md:hidden" style="-webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);"></div>
+
+  <!-- 手機版滑出式抽屜導覽選單 -->
+  <nav id="mobile-drawer" aria-label="行動裝置主選單" class="fixed left-0 right-0 z-40 hidden md:hidden bg-[#0a0f1d]/95 border-b border-cyan-500/25 safe-drawer shadow-2xl shadow-cyan-950/80 transform -translate-y-4 opacity-0 transition-all duration-300" style="-webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);">
+    <div class="max-w-lg mx-auto pt-3 space-y-2 text-base font-medium">
+      <a href="#about" class="mobile-nav-link touch-target flex items-center justify-between px-4 py-3 rounded-xl bg-slate-900/75 border border-slate-800/80 text-slate-200 active:bg-cyan-950/60 active:border-cyan-400/50 transition">
+        <span class="flex items-center gap-3"><i class="fa-solid fa-user-astronaut text-cyan-400 w-5 text-center"></i> 關於我</span>
+        <i class="fa-solid fa-chevron-right text-xs text-slate-500"></i>
+      </a>
+      <a href="#traits" class="mobile-nav-link touch-target flex items-center justify-between px-4 py-3 rounded-xl bg-slate-900/75 border border-slate-800/80 text-slate-200 active:bg-cyan-950/60 active:border-cyan-400/50 transition">
+        <span class="flex items-center gap-3"><i class="fa-solid fa-microchip text-blue-400 w-5 text-center"></i> 核心特質</span>
+        <i class="fa-solid fa-chevron-right text-xs text-slate-500"></i>
+      </a>
+      <a href="#workflow-analytics" class="mobile-nav-link touch-target flex items-center justify-between px-4 py-3 rounded-xl bg-slate-900/75 border border-slate-800/80 text-slate-200 active:bg-cyan-950/60 active:border-cyan-400/50 transition">
+        <span class="flex items-center gap-3"><i class="fa-solid fa-chart-column text-cyan-300 w-5 text-center"></i> AI 工作流統計圖</span>
+        <i class="fa-solid fa-chevron-right text-xs text-slate-500"></i>
+      </a>
+      <a href="#terminal" class="mobile-nav-link touch-target flex items-center justify-between px-4 py-3 rounded-xl bg-slate-900/75 border border-slate-800/80 text-slate-200 active:bg-cyan-950/60 active:border-cyan-400/50 transition">
+        <span class="flex items-center gap-3"><i class="fa-solid fa-terminal text-emerald-400 w-5 text-center"></i> 互動終端機</span>
+        <i class="fa-solid fa-chevron-right text-xs text-slate-500"></i>
+      </a>
+      <a href="#future" class="mobile-nav-link touch-target flex items-center justify-between px-4 py-3 rounded-xl bg-slate-900/75 border border-slate-800/80 text-slate-200 active:bg-cyan-950/60 active:border-cyan-400/50 transition">
+        <span class="flex items-center gap-3"><i class="fa-solid fa-rocket text-purple-400 w-5 text-center"></i> 未來展望</span>
+        <i class="fa-solid fa-chevron-right text-xs text-slate-500"></i>
+      </a>
+      <a href="#interests" class="mobile-nav-link touch-target flex items-center justify-between px-4 py-3 rounded-xl bg-slate-900/60 border border-slate-800/70 text-slate-300 active:bg-amber-950/40 active:border-amber-400/50 transition">
+        <span class="flex items-center gap-3"><i class="fa-solid fa-gamepad text-amber-400 w-5 text-center"></i> 興趣延伸（Bedwars）</span>
+        <span class="text-[11px] font-mono text-slate-400">副模組</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- 主要內容區塊 -->
+  <main class="relative z-10" style="padding-top: calc(4rem + env(safe-area-inset-top, 0px));">
+
+    <!-- ====================================================================
+         1. 主視覺區 (Hero Section — 無頭像雙欄非對稱科技佈局)
+         ==================================================================== -->
+    <section id="hero" class="min-h-dvh-hero flex items-center px-4 sm:px-6 relative py-10 sm:py-14">
+      <div class="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        
+        <!-- 左側（7 欄）：個人定位、打字機動態副標題、核心標籤與行動按鈕 -->
+        <div class="lg:col-span-7 flex flex-col items-start text-left">
+          
+          <!-- 系統在線狀態徽章 -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel border border-cyan-500/35 text-xs font-mono text-cyan-300 mb-5 shadow-lg shadow-cyan-950/60">
+            <span class="flex h-2 w-2 relative shrink-0">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            </span>
+            <span class="tracking-wide">SYSTEM ONLINE // 君毅高中 ・ 自學探索者</span>
+          </div>
+
+          <!-- 主標題與年代標籤 -->
+          <div class="flex flex-wrap items-baseline gap-3 sm:gap-4 mb-3">
+            <h1 class="text-5xl sm:text-6xl md:text-7xl font-black tracking-tight">
+              <span class="glow-text-cyan text-transparent bg-clip-text bg-gradient-to-r from-[#00f2fe] via-[#4facfe] to-[#a855f7]">
+                羅星宇
+              </span>
+            </h1>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900/90 border border-purple-500/35 text-xs font-mono text-purple-300 tracking-wider">
+              DEV.LOG // 2026
+            </span>
+          </div>
+
+          <!-- 打字機動態副標題 (Typewriter Effect) -->
+          <div class="min-h-[44px] sm:min-h-[52px] flex items-center mb-4 w-full">
+            <div class="text-lg sm:text-2xl md:text-[26px] font-bold text-slate-200 font-mono tracking-tight flex items-center flex-wrap">
+              <span class="text-cyan-400 mr-2">&gt;</span>
+              <span id="typewriter-text" class="text-cyan-200 break-words"></span>
+              <span class="typing-cursor ml-1"></span>
+            </div>
+          </div>
+
+          <!-- 定位標語 -->
+          <p class="text-slate-300 text-sm sm:text-base md:text-lg leading-relaxed mb-6 max-w-2xl">
+            探索資訊技術與多媒體的自學者 ｜ 喜歡優化流程、動手實踐與解決問題
+          </p>
+
+          <!-- 三大核心關鍵標籤 -->
+          <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-8 font-mono text-xs">
+            <span class="px-3 py-1.5 rounded-lg bg-cyan-950/60 border border-cyan-500/30 text-cyan-300">
+              #系統與參數調校
+            </span>
+            <span class="px-3 py-1.5 rounded-lg bg-blue-950/60 border border-blue-500/30 text-blue-300">
+              #問題拆解與除錯
+            </span>
+            <span class="px-3 py-1.5 rounded-lg bg-purple-950/60 border border-purple-500/30 text-purple-300">
+              #AI人機協作
+            </span>
+          </div>
+
+          <!-- 雙核心行動按鈕 -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 w-full sm:w-auto">
+            <a href="#about" class="touch-target px-7 py-3.5 rounded-xl font-bold text-sm sm:text-base text-slate-950 bg-gradient-to-r from-[#00f2fe] via-[#4facfe] to-[#8b5cf6] hover:brightness-110 active:scale-[0.98] transition duration-200 shadow-lg shadow-cyan-500/25 flex items-center justify-center gap-2.5 group">
+              <span>認識我</span>
+              <i class="fa-solid fa-arrow-down text-xs group-hover:translate-y-0.5 transition-transform"></i>
+            </a>
+            <button id="hero-focus-terminal-btn" type="button" class="touch-target px-7 py-3.5 rounded-xl font-mono text-sm sm:text-base font-medium text-cyan-300 glass-panel border border-cyan-500/45 hover:border-cyan-300 hover:bg-cyan-500/10 active:scale-[0.98] transition duration-200 flex items-center justify-center gap-2.5">
+              <i class="fa-solid fa-terminal text-cyan-400 text-xs"></i>
+              <span>啟動終端機</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 右側（5 欄）：SYSTEM CORE // 探索者即時狀態儀表板（完全取代頭像，同步 WORKFLOW_STORE） -->
+        <div class="lg:col-span-5 w-full">
+          <div id="hero-system-core" class="tilt-card rounded-2xl glass-panel border border-cyan-500/35 p-5 sm:p-6 shadow-2xl shadow-cyan-950/70 relative overflow-hidden">
+            
+            <!-- 頂部系統狀態列與數據同步徽章 -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-slate-800/90 font-mono text-xs">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                <span class="text-cyan-300 font-bold tracking-wider">SYSTEM CORE // JUNYI_HS</span>
+              </div>
+              <span class="sync-badge inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-emerald-950/85 border border-emerald-500/40 text-emerald-400 text-[10px] font-bold">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                DATA SYNCED // 數據即時同步
+              </span>
+            </div>
+
+            <!-- 3 模式互動切換器 -->
+            <div class="mt-3.5 grid grid-cols-3 gap-1.5 bg-slate-950/85 p-1 rounded-xl border border-slate-800/90 font-mono text-[11px]" role="tablist" aria-label="探索者模式切換">
+              <button type="button" data-core-mode="optimize" class="core-mode-btn touch-target py-2 px-2 rounded-lg font-bold transition text-slate-950 bg-gradient-to-r from-cyan-400 to-blue-400 shadow">
+                01 系統優化
+              </button>
+              <button type="button" data-core-mode="ai" class="core-mode-btn touch-target py-2 px-2 rounded-lg font-medium text-slate-400 hover:text-cyan-300 transition">
+                02 程式實作
+              </button>
+              <button type="button" data-core-mode="logic" class="core-mode-btn touch-target py-2 px-2 rounded-lg font-medium text-slate-400 hover:text-cyan-300 transition">
+                03 機制拆解
+              </button>
+            </div>
+
+            <!-- 中央四維能力雷達圖（SVG 座標由 WORKFLOW_STORE 即時驅動） + 嚴格評分明細 -->
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center bg-slate-950/60 rounded-xl p-3.5 border border-slate-800/80">
+              
+              <!-- SVG 四維雷達圖 -->
+              <div class="sm:col-span-6 flex flex-col items-center justify-center relative">
+                <svg id="radar-svg" viewBox="0 0 220 220" class="w-44 h-44 sm:w-48 sm:h-48 overflow-visible" aria-label="四維能力嚴格評分雷達圖">
+                  <defs>
+                    <linearGradient id="radarFillGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#00f2fe" stop-opacity="0.38"/>
+                      <stop offset="55%" stop-color="#4facfe" stop-opacity="0.28"/>
+                      <stop offset="100%" stop-color="#a855f7" stop-opacity="0.38"/>
+                    </linearGradient>
+                  </defs>
+                  <!-- 背景同心菱形網格 (25%, 50%, 75%, 100%) -->
+                  <polygon points="110,88 132,110 110,132 88,110" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="1"/>
+                  <polygon points="110,66 154,110 110,154 66,110" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+                  <polygon points="110,44 176,110 110,176 44,110" fill="none" stroke="rgba(148,163,184,0.25)" stroke-width="1" stroke-dasharray="3 3"/>
+                  <polygon points="110,22 198,110 110,198 22,110" fill="none" stroke="rgba(0,242,254,0.32)" stroke-width="1.2"/>
+                  
+                  <!-- 十字軸線 -->
+                  <line x1="110" y1="22" x2="110" y2="198" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+                  <line x1="22" y1="110" x2="198" y2="110" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+
+                  <!-- 基準對照多邊形（純手動基準） -->
+                  <polygon id="radar-baseline-poly" points="110,55 162,110 110,168 56,110" fill="rgba(148,163,184,0.08)" stroke="rgba(148,163,184,0.55)" stroke-width="1.2" stroke-dasharray="3 2" class="transition-all duration-300"/>
+
+                  <!-- 即時動態數據多邊形 -->
+                  <polygon id="radar-active-poly" points="110,43 179,110 110,184 36,110" fill="url(#radarFillGrad)" stroke="#00f2fe" stroke-width="2" class="transition-all duration-300"/>
+
+                  <!-- 四頂點光點 -->
+                  <circle id="radar-dot-top" cx="110" cy="43" r="3.5" fill="#00f2fe" class="transition-all duration-300"/>
+                  <circle id="radar-dot-right" cx="179" cy="110" r="3.5" fill="#4facfe" class="transition-all duration-300"/>
+                  <circle id="radar-dot-bottom" cx="110" cy="184" r="3.5" fill="#a855f7" class="transition-all duration-300"/>
+                  <circle id="radar-dot-left" cx="36" cy="110" r="3.5" fill="#38bdf8" class="transition-all duration-300"/>
+
+                  <!-- 四維標籤 -->
+                  <text x="110" y="12" text-anchor="middle" fill="#cbd5e1" font-size="10" font-family="Noto Sans TC, sans-serif" font-weight="700">自主探究</text>
+                  <text x="204" y="113" text-anchor="start" fill="#cbd5e1" font-size="10" font-family="Noto Sans TC, sans-serif" font-weight="700">除錯思維</text>
+                  <text x="110" y="213" text-anchor="middle" fill="#cbd5e1" font-size="10" font-family="Noto Sans TC, sans-serif" font-weight="700">流程優化</text>
+                  <text x="16" y="113" text-anchor="end" fill="#cbd5e1" font-size="10" font-family="Noto Sans TC, sans-serif" font-weight="700">數位整合</text>
+                </svg>
+              </div>
+
+              <!-- 右側四維嚴格評分條與綜合均分 -->
+              <div class="sm:col-span-6 space-y-2.5 font-mono text-xs">
+                <div class="flex items-center justify-between pb-1.5 border-b border-slate-800">
+                  <span class="text-slate-400 text-[11px]">四維綜合均分</span>
+                  <span class="text-sm font-extrabold text-cyan-300"><span id="radar-avg-score">80.3</span> <span class="text-[11px] text-slate-500 font-normal">/ 100</span></span>
+                </div>
+
+                <!-- 維度 1 -->
+                <div>
+                  <div class="flex justify-between text-[11px] mb-1">
+                    <span class="text-slate-300">自主探究力</span>
+                    <span id="radar-val-inquiry" class="text-cyan-300 font-bold">76 / 100</span>
+                  </div>
+                  <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                    <div id="radar-bar-inquiry" class="h-full bg-cyan-400 rounded-full transition-all duration-300" style="width: 76%;"></div>
+                  </div>
+                </div>
+
+                <!-- 維度 2 -->
+                <div>
+                  <div class="flex justify-between text-[11px] mb-1">
+                    <span class="text-slate-300">除錯與排錯思維</span>
+                    <span id="radar-val-debug" class="text-blue-300 font-bold">79 / 100</span>
+                  </div>
+                  <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                    <div id="radar-bar-debug" class="h-full bg-blue-400 rounded-full transition-all duration-300" style="width: 79%;"></div>
+                  </div>
+                </div>
+
+                <!-- 維度 3 -->
+                <div>
+                  <div class="flex justify-between text-[11px] mb-1">
+                    <span class="text-slate-300">流程與參數優化</span>
+                    <span id="radar-val-optimize" class="text-purple-300 font-bold">82 / 100</span>
+                  </div>
+                  <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                    <div id="radar-bar-optimize" class="h-full bg-purple-400 rounded-full transition-all duration-300" style="width: 82%;"></div>
+                  </div>
+                </div>
+
+                <!-- 維度 4 -->
+                <div>
+                  <div class="flex justify-between text-[11px] mb-1">
+                    <span class="text-slate-300">數位工具與 AI 整合</span>
+                    <span id="radar-val-ai" class="text-emerald-300 font-bold">84 / 100</span>
+                  </div>
+                  <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                    <div id="radar-bar-ai" class="h-full bg-emerald-400 rounded-full transition-all duration-300" style="width: 84%;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 即時指令片段與工作流總分摘要 -->
+            <div class="mt-3.5 rounded-xl bg-slate-950/90 border border-slate-800/90 p-3 font-mono text-xs space-y-2">
+              <div class="flex items-center justify-between text-[11px]">
+                <span id="core-mode-tag" class="text-cyan-400 font-bold">[MODE 01] 系統參數調校 & 效能優化</span>
+                <span class="text-slate-400">工作流均分: <strong id="core-workflow-avg" class="text-cyan-300">80.5</strong> / 100</span>
+              </div>
+              <p id="core-mode-cmd" class="text-emerald-300/95 text-[11px] truncate">
+                $ sysctl --optimize --profile=junyi-exploration --strict-score
+              </p>
+              <!-- 循環流程指示器 -->
+              <div class="pt-1.5 border-t border-slate-800/80 flex items-center justify-between text-[10px] text-slate-400">
+                <span class="text-cyan-300 font-bold">IDEA</span>
+                <i class="fa-solid fa-arrow-right text-[9px] text-slate-600"></i>
+                <span class="text-blue-300 font-bold">BUILD</span>
+                <i class="fa-solid fa-arrow-right text-[9px] text-slate-600"></i>
+                <span class="text-purple-300 font-bold">DEBUG</span>
+                <i class="fa-solid fa-arrow-right text-[9px] text-slate-600"></i>
+                <span class="text-emerald-300 font-bold">OPTIMIZE</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         2. 關於我 (About Me — 重點主軸區塊)
+         ==================================================================== -->
+    <section id="about" class="py-18 sm:py-24 px-4 sm:px-6 relative">
+      <div class="max-w-5xl mx-auto">
+        
+        <!-- 區塊標題 -->
+        <div class="flex flex-col items-center mb-12 text-center">
+          <div class="text-xs font-mono text-cyan-400 tracking-widest uppercase mb-1.5 flex items-center gap-2">
+            <span class="w-6 h-[1px] bg-cyan-400"></span>
+            Personal Profile
+            <span class="w-6 h-[1px] bg-cyan-400"></span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            關於我 <span class="text-cyan-400 text-xs sm:text-sm font-mono font-normal">/ ABOUT_ME</span>
+          </h2>
+        </div>
+
+        <!-- 主軸雙欄結構：左側兩段核心自介短文 + 右側 3 個個人行動指標小卡 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
+          
+          <!-- 左側（7 欄）：兩段完整核心自介短文 -->
+          <div class="lg:col-span-7 rounded-2xl glass-panel border border-cyan-500/25 p-6 sm:p-9 flex flex-col justify-center space-y-6 shadow-xl relative overflow-hidden">
+            <div class="absolute -left-10 -top-10 w-36 h-36 bg-cyan-500/10 rounded-full blur-2xl pointer-events-none"></div>
+
+            <div class="flex items-center gap-3 pb-3 border-b border-slate-800/80">
+              <div class="w-10 h-10 rounded-xl bg-cyan-950/80 border border-cyan-500/40 flex items-center justify-center text-cyan-300 shrink-0">
+                <i class="fa-solid fa-id-card"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-white">羅星宇 <span class="text-xs font-mono text-cyan-400 font-normal ml-1">· 君毅高中</span></h3>
+                <p class="text-xs text-slate-400 font-mono">自學探索 × 系統優化 × 軟體實作</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <span class="text-cyan-400 text-lg mt-1 shrink-0"><i class="fa-solid fa-quote-left"></i></span>
+              <p class="text-slate-200 text-sm sm:text-base leading-loose tracking-wide">
+                我是羅星宇，目前就讀於君毅高中。平時的我不僅是個學習者，更是一個喜歡動手實作的探索者。我對資訊科技、數位多媒體與遊戲機制抱有高度熱情，特別著迷於<span class="text-cyan-300 font-semibold">「如何透過參數與系統優化讓軟硬體運作更流暢」</span>、<span class="text-sky-300 font-semibold">「如何拆解遊戲機制以掌握最佳效率」</span>，以及<span class="text-purple-300 font-semibold">「如何運用程式碼打造出實用的軟體工具」</span>。
+              </p>
+            </div>
+
+            <div class="flex items-start gap-3.5 border-t border-slate-800/70 pt-5">
+              <span class="text-purple-400 text-lg mt-1 shrink-0"><i class="fa-solid fa-compass"></i></span>
+              <p class="text-slate-200 text-sm sm:text-base leading-loose tracking-wide">
+                在課堂之外，我習慣自主鑽研感興趣的技術與工具。當遇到瓶頸時，比起被動等待解答，我更習慣主動上網查閱技術文件或運用 AI 協助分析問題核心，並透過一次次的<span class="text-emerald-300 font-semibold">「嘗試與除錯」</span>，將抽象的想法轉化為具體成果。
+              </p>
+            </div>
+          </div>
+
+          <!-- 右側（5 欄）：3 個個人行動指標小卡 -->
+          <div class="lg:col-span-5 flex flex-col justify-between gap-4">
+            
+            <!-- 指標小卡 1 -->
+            <div class="rounded-2xl glass-panel border border-cyan-500/25 p-5 sm:p-6 flex items-start gap-4 shadow-lg hover:border-cyan-400/50 transition">
+              <div class="w-11 h-11 rounded-xl bg-cyan-950/85 border border-cyan-400/40 flex items-center justify-center text-cyan-300 text-lg shrink-0 mt-0.5">
+                <i class="fa-solid fa-diagram-project"></i>
+              </div>
+              <div>
+                <span class="text-[11px] font-mono text-cyan-400 block mb-0.5">ACTION_01 // SELF-DIRECTED</span>
+                <h4 class="text-base sm:text-lg font-bold text-white mb-1">自主探究｜從零架構與人機協作</h4>
+                <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                  不等待標準答案，主動運用技術文件與現代 AI 進行人機協作，獨立完成個人數位作品集網站架構與實作。
+                </p>
+              </div>
+            </div>
+
+            <!-- 指標小卡 2 -->
+            <div class="rounded-2xl glass-panel border border-blue-500/25 p-5 sm:p-6 flex items-start gap-4 shadow-lg hover:border-blue-400/50 transition">
+              <div class="w-11 h-11 rounded-xl bg-blue-950/85 border border-blue-400/40 flex items-center justify-center text-blue-300 text-lg shrink-0 mt-0.5">
+                <i class="fa-solid fa-sliders"></i>
+              </div>
+              <div>
+                <span class="text-[11px] font-mono text-blue-400 block mb-0.5">ACTION_02 // OPTIMIZATION</span>
+                <h4 class="text-base sm:text-lg font-bold text-white mb-1">系統思維｜參數調校與問題拆解</h4>
+                <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                  擅長從底層邏輯剖析軟硬體效能瓶頸與複雜系統機制，透過精準參數調整找出最佳流暢度與執行效率。
+                </p>
+              </div>
+            </div>
+
+            <!-- 指標小卡 3 -->
+            <div class="rounded-2xl glass-panel border border-purple-500/25 p-5 sm:p-6 flex items-start gap-4 shadow-lg hover:border-purple-400/50 transition">
+              <div class="w-11 h-11 rounded-xl bg-purple-950/85 border border-purple-400/40 flex items-center justify-center text-purple-300 text-lg shrink-0 mt-0.5">
+                <i class="fa-solid fa-code"></i>
+              </div>
+              <div>
+                <span class="text-[11px] font-mono text-purple-400 block mb-0.5">ACTION_03 // EXECUTION</span>
+                <h4 class="text-base sm:text-lg font-bold text-white mb-1">實作導向｜嘗試除錯轉化具體成果</h4>
+                <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                  重視「動手做與持續迭代」，在一次次測試、排錯與修正中累積實戰經驗，把腦海中的想法化為可用作品。
+                </p>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. 核心特質三卡片 (Core Strengths — 3D 滑鼠傾斜與流光毛玻璃卡片)
+         ==================================================================== -->
+    <section id="traits" class="py-18 sm:py-24 px-4 sm:px-6 relative">
+      <div class="max-w-6xl mx-auto">
+        
+        <!-- 區塊標題 -->
+        <div class="flex flex-col items-center mb-12 sm:mb-14 text-center">
+          <div class="text-xs font-mono text-cyan-400 tracking-widest uppercase mb-1.5 flex items-center gap-2">
+            <span class="w-6 h-[1px] bg-cyan-400"></span>
+            Core Strengths & Mindset
+            <span class="w-6 h-[1px] bg-cyan-400"></span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            核心特質 <span class="text-cyan-400 text-xs sm:text-sm font-mono font-normal">/ CORE_TRAITS</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-2">移動滑鼠感受卡片 3D 傾斜與霓虹流光感應</p>
+        </div>
+
+        <!-- 三卡片網格 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+
+          <!-- 卡片 1：自主探究與實作力 -->
+          <div class="tilt-card rounded-2xl glass-panel border border-slate-800/90 p-7 flex flex-col justify-between cursor-default group hover:shadow-2xl hover:shadow-cyan-500/15">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500/20 to-blue-500/10 border border-cyan-400/35 flex items-center justify-center text-cyan-300 text-xl group-hover:scale-110 transition-transform">
+                  <i class="fa-solid fa-compass-drafting"></i>
+                </div>
+                <span class="font-mono text-xs text-cyan-400 font-bold px-2.5 py-1 rounded bg-cyan-950/60 border border-cyan-500/25">01 / TRAIT</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-bold text-white mb-3 group-hover:text-cyan-300 transition-colors">
+                自主探究與實作力
+              </h3>
+              <p class="text-slate-300 text-sm leading-relaxed">
+                不自我設限，願意為了解決問題從零自學新工具（例如透過人機協作完成專屬個人網站架設）。
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-slate-400">
+              <span>關鍵詞：自學自驅</span>
+              <span class="text-cyan-400"><i class="fa-solid fa-bolt mr-1"></i>Self-Driven</span>
+            </div>
+          </div>
+
+          <!-- 卡片 2：問題分析與除錯思維 -->
+          <div class="tilt-card rounded-2xl glass-panel border border-slate-800/90 p-7 flex flex-col justify-between cursor-default group hover:shadow-2xl hover:shadow-blue-500/15">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500/20 to-indigo-500/10 border border-blue-400/35 flex items-center justify-center text-blue-300 text-xl group-hover:scale-110 transition-transform">
+                  <i class="fa-solid fa-bug-slash"></i>
+                </div>
+                <span class="font-mono text-xs text-blue-400 font-bold px-2.5 py-1 rounded bg-blue-950/60 border border-blue-500/25">02 / TRAIT</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-bold text-white mb-3 group-hover:text-blue-300 transition-colors">
+                問題分析與除錯思維
+              </h3>
+              <p class="text-slate-300 text-sm leading-relaxed">
+                面對複雜情境具備耐心，能系統化拆解成因，找出最佳調校與優化方案。
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-slate-400">
+              <span>關鍵詞：根因剖析</span>
+              <span class="text-blue-400"><i class="fa-solid fa-code-compare mr-1"></i>Systematic</span>
+            </div>
+          </div>
+
+          <!-- 卡片 3：數位工具應用與整合 -->
+          <div class="tilt-card rounded-2xl glass-panel border border-slate-800/90 p-7 flex flex-col justify-between cursor-default group hover:shadow-2xl hover:shadow-purple-500/15">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500/20 to-cyan-500/10 border border-purple-400/35 flex items-center justify-center text-purple-300 text-xl group-hover:scale-110 transition-transform">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <span class="font-mono text-xs text-purple-400 font-bold px-2.5 py-1 rounded bg-purple-950/60 border border-purple-500/25">03 / TRAIT</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-bold text-white mb-3 group-hover:text-purple-300 transition-colors">
+                數位工具應用與整合
+              </h3>
+              <p class="text-slate-300 text-sm leading-relaxed">
+                善用現代 AI 工具與開發軟體輔助工作流程，提升執行效率與成果品質。
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-slate-400">
+              <span>關鍵詞：AI × 效率</span>
+              <span class="text-purple-400"><i class="fa-solid fa-gears mr-1"></i>AI Workflow</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3.5 AI 輔助工作流效能統計圖 (Workflow Statistical Chart & Strict Scoring)
+         - 100% 綁定 WORKFLOW_STORE，與首頁雷達圖及終端機即時同步
+         ==================================================================== -->
+    <section id="workflow-analytics" class="py-16 sm:py-22 px-4 sm:px-6 relative">
+      <div class="max-w-6xl mx-auto">
+        
+        <!-- 區塊標題 -->
+        <div class="flex flex-col items-center mb-10 sm:mb-12 text-center">
+          <div class="text-xs font-mono text-cyan-400 tracking-widest uppercase mb-1.5 flex items-center gap-2">
+            <span class="w-6 h-[1px] bg-cyan-400"></span>
+            Strict Scoring Calibration & Telemetry
+            <span class="w-6 h-[1px] bg-cyan-400"></span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            AI 輔助工作流效能統計圖 <span class="text-cyan-400 text-xs sm:text-sm font-mono font-normal">/ WORKFLOW_ANALYTICS</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-2 max-w-2xl">
+            採君毅高中自學探索者「嚴格客觀評分標準（不虛高灌水）」，公開對比純手動基準與 AI 協作增益，並同步連動首頁雷達圖與終端機數據
+          </p>
+        </div>
+
+        <!-- 主統計儀表板外框 -->
+        <div class="rounded-3xl glass-panel border border-cyan-500/30 p-5 sm:p-8 shadow-2xl shadow-cyan-950/60 space-y-6">
+          
+          <!-- 頂部控制列：同步徽章 + 檢視模式切換 + 嚴格加權綜合總分 -->
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-800/90">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="sync-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-950/85 border border-emerald-500/40 text-emerald-400 text-xs font-mono font-bold">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                DATA SYNCED // 數據即時同步
+              </span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 border border-slate-700/80 text-[11px] font-mono text-slate-300">
+                評分基準：嚴格扣分制（上限 100 / 杜絕灌水）
+              </span>
+            </div>
+
+            <!-- 檢視模式切換按鈕（對比模式 / 僅手動基準 / 僅 AI 協作） -->
+            <div class="inline-flex rounded-xl bg-slate-950/90 p-1 border border-slate-800 font-mono text-xs self-start lg:self-auto" role="group" aria-label="統計圖檢視切換">
+              <button type="button" data-chart-view="compare" class="chart-view-btn touch-target px-3.5 py-2 rounded-lg font-bold bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 transition">
+                雙組對比檢視
+              </button>
+              <button type="button" data-chart-view="manual" class="chart-view-btn touch-target px-3.5 py-2 rounded-lg font-medium text-slate-400 hover:text-slate-200 transition">
+                純手動基準
+              </button>
+              <button type="button" data-chart-view="ai" class="chart-view-btn touch-target px-3.5 py-2 rounded-lg font-medium text-slate-400 hover:text-cyan-300 transition">
+                AI 協作工作流
+              </button>
+            </div>
+          </div>
+
+          <!-- 嚴格加權綜合總分摘要三卡 -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 font-mono">
+            <div class="rounded-2xl bg-slate-950/75 border border-slate-800 p-4 flex items-center justify-between">
+              <div>
+                <span class="text-[11px] text-slate-400 block">純手動基準加權總分</span>
+                <span id="stat-total-manual" class="text-2xl sm:text-3xl font-black text-slate-200">64.3</span>
+                <span class="text-xs text-slate-500">/ 100</span>
+              </div>
+              <span class="w-10 h-10 rounded-xl bg-slate-800/80 border border-slate-700 flex items-center justify-center text-slate-400">
+                <i class="fa-solid fa-hand"></i>
+              </span>
+            </div>
+
+            <div class="rounded-2xl bg-slate-950/75 border border-cyan-500/35 p-4 flex items-center justify-between shadow-lg shadow-cyan-950/40">
+              <div>
+                <span class="text-[11px] text-cyan-400 block">AI 輔助工作流加權總分</span>
+                <span id="stat-total-ai" class="text-2xl sm:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-purple-400">80.5</span>
+                <span class="text-xs text-slate-500">/ 100</span>
+              </div>
+              <span class="w-10 h-10 rounded-xl bg-cyan-950/85 border border-cyan-400/40 flex items-center justify-center text-cyan-300">
+                <i class="fa-solid fa-microchip"></i>
+              </span>
+            </div>
+
+            <div class="rounded-2xl bg-slate-950/75 border border-emerald-500/35 p-4 flex items-center justify-between">
+              <div>
+                <span class="text-[11px] text-emerald-400 block">人機協作淨效率增益</span>
+                <span id="stat-total-gain" class="text-2xl sm:text-3xl font-black text-emerald-300">+16.2</span>
+                <span id="stat-total-pct" class="text-xs text-emerald-400/80 ml-1">(+25.2%)</span>
+              </div>
+              <span class="w-10 h-10 rounded-xl bg-emerald-950/85 border border-emerald-400/40 flex items-center justify-center text-emerald-300">
+                <i class="fa-solid fa-arrow-trend-up"></i>
+              </span>
+            </div>
+          </div>
+
+          <!-- 圖表與階段嚴格診斷雙欄區 -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            
+            <!-- 左側（7 欄）：SVG 雙組對比長條圖 + 效率增益折線疊加統計圖 -->
+            <div class="lg:col-span-7 rounded-2xl bg-slate-950/80 border border-slate-800/90 p-4 sm:p-6 flex flex-col justify-between">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4 font-mono text-xs">
+                <span class="text-slate-200 font-bold">四階段嚴格評分對比與趨勢疊加圖</span>
+                <div class="flex items-center gap-4 text-[11px]">
+                  <span class="flex items-center gap-1.5 text-slate-400">
+                    <span class="w-3 h-3 rounded-sm bg-slate-600 inline-block"></span> 純手動基準
+                  </span>
+                  <span class="flex items-center gap-1.5 text-cyan-300">
+                    <span class="w-3 h-3 rounded-sm bg-gradient-to-r from-[#00f2fe] to-[#a855f7] inline-block"></span> AI 輔助工作流
+                  </span>
+                </div>
+              </div>
+
+              <!-- 響應式 SVG 雙組對比長條與折線疊加圖 -->
+              <div class="w-full overflow-hidden">
+                <svg id="workflow-chart-svg" viewBox="0 0 600 290" class="w-full h-auto select-none" aria-label="AI 輔助工作流四階段嚴格評分統計圖">
+                  <defs>
+                    <linearGradient id="aiBarGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#00f2fe"/>
+                      <stop offset="55%" stop-color="#4facfe"/>
+                      <stop offset="100%" stop-color="#8b5cf6"/>
+                    </linearGradient>
+                    <linearGradient id="aiBarGradActive" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#55FFFF"/>
+                      <stop offset="50%" stop-color="#00f2fe"/>
+                      <stop offset="100%" stop-color="#a855f7"/>
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Y 軸刻度格線 (0, 25, 50, 75, 100) -->
+                  <g font-family="JetBrains Mono, monospace" font-size="11" fill="#64748b">
+                    <line x1="48" y1="230" x2="576" y2="230" stroke="rgba(148,163,184,0.28)" stroke-width="1"/>
+                    <text x="40" y="234" text-anchor="end">0</text>
+
+                    <line x1="48" y1="180" x2="576" y2="180" stroke="rgba(148,163,184,0.14)" stroke-width="1" stroke-dasharray="4 4"/>
+                    <text x="40" y="184" text-anchor="end">25</text>
+
+                    <line x1="48" y1="130" x2="576" y2="130" stroke="rgba(148,163,184,0.18)" stroke-width="1" stroke-dasharray="4 4"/>
+                    <text x="40" y="134" text-anchor="end">50</text>
+
+                    <line x1="48" y1="80" x2="576" y2="80" stroke="rgba(148,163,184,0.18)" stroke-width="1" stroke-dasharray="4 4"/>
+                    <text x="40" y="84" text-anchor="end">75</text>
+
+                    <line x1="48" y1="30" x2="576" y2="30" stroke="rgba(0,242,254,0.25)" stroke-width="1" stroke-dasharray="4 4"/>
+                    <text x="40" y="34" text-anchor="end">100</text>
+                  </g>
+
+                  <!-- 動態渲染群組（由 JS WORKFLOW_STORE 繪製） -->
+                  <g id="workflow-bars-layer"></g>
+                  <g id="workflow-line-layer"></g>
+                </svg>
+              </div>
+
+              <!-- 底部四階段快速選擇按鈕列（方便手機點擊切換） -->
+              <div class="mt-3 pt-3 border-t border-slate-800/80 grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono text-xs" id="stage-selector-btns">
+                <!-- 由 JS 動態同步渲染 -->
+              </div>
+            </div>
+
+            <!-- 右側（5 欄）：選中階段之嚴格打分明細與扣分自省面板 -->
+            <div class="lg:col-span-5 rounded-2xl bg-slate-950/80 border border-cyan-500/30 p-5 sm:p-6 flex flex-col justify-between space-y-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2 font-mono">
+                  <span id="detail-stage-code" class="px-2.5 py-0.5 rounded bg-cyan-950/80 border border-cyan-500/35 text-cyan-300 text-xs font-bold">
+                    STAGE 01 // WEIGHT 25%
+                  </span>
+                  <span id="detail-stage-gain" class="text-xs font-bold text-emerald-400">
+                    增益 +13 分 (+19.1%)
+                  </span>
+                </div>
+
+                <h3 id="detail-stage-title" class="text-lg sm:text-xl font-bold text-white mb-4">
+                  階段 01｜架構與文案企劃
+                </h3>
+
+                <!-- 雙軌分數對比條 -->
+                <div class="space-y-3 bg-slate-900/75 rounded-xl p-3.5 border border-slate-800 font-mono text-xs">
+                  <div>
+                    <div class="flex justify-between mb-1">
+                      <span class="text-slate-400">純手動基準得分</span>
+                      <span id="detail-manual-score" class="text-slate-200 font-bold">68 / 100</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                      <div id="detail-manual-bar" class="h-full bg-slate-500 rounded-full transition-all duration-300" style="width: 68%;"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between mb-1">
+                      <span class="text-cyan-300">AI 輔助工作流得分</span>
+                      <span id="detail-ai-score" class="text-cyan-300 font-bold">81 / 100</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                      <div id="detail-ai-bar" class="h-full bg-gradient-to-r from-[#00f2fe] via-[#4facfe] to-[#a855f7] rounded-full transition-all duration-300" style="width: 81%;"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 實際產出佐證 -->
+                <div class="mt-4 space-y-1.5">
+                  <div class="text-xs font-mono text-emerald-400 font-bold flex items-center gap-1.5">
+                    <i class="fa-solid fa-circle-check"></i> 實際產出與實作佐證
+                  </div>
+                  <p id="detail-evidence" class="text-xs sm:text-sm text-slate-300 leading-relaxed bg-slate-900/50 rounded-xl p-3 border border-slate-800/80">
+                    完成單頁 Sitemap 規劃與三段式自介文案重構，將個人經歷轉化為具體行動指標。
+                  </p>
+                </div>
+
+                <!-- 嚴格扣分原因（Strict Deduction Note） -->
+                <div class="mt-3.5 space-y-1.5">
+                  <div class="text-xs font-mono text-amber-400 font-bold flex items-center gap-1.5">
+                    <i class="fa-solid fa-scale-balanced"></i> 嚴格評分扣分依據（客觀自省）
+                  </div>
+                  <p id="detail-deduction" class="text-xs sm:text-sm text-amber-100/90 leading-relaxed bg-amber-950/25 rounded-xl p-3 border border-amber-500/30">
+                    資訊架構清晰，但初版資訊密度控管仍需反覆精簡（未達 90 分標準，故嚴格核定 81 分）。
+                  </p>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-mono text-slate-400">
+                <span>點擊左側長條圖或下方按鈕切換階段</span>
+                <span class="text-cyan-400">SYNCED <i class="fa-solid fa-link ml-1"></i></span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. 互動式終端機小視窗 (Interactive Terminal: luo@junyi-tech:~$)
+         ==================================================================== -->
+    <section id="terminal" class="py-18 sm:py-24 px-4 sm:px-6 relative">
+      <div class="max-w-4xl mx-auto">
+        
+        <!-- 區塊標題 -->
+        <div class="flex flex-col items-center mb-10 text-center">
+          <div class="text-xs font-mono text-cyan-400 tracking-widest uppercase mb-1.5 flex items-center gap-2">
+            <span class="w-6 h-[1px] bg-cyan-400"></span>
+            Interactive Console
+            <span class="w-6 h-[1px] bg-cyan-400"></span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            互動式終端機 <span class="text-cyan-400 text-xs sm:text-sm font-mono font-normal">/ CLI_SHELL</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-2">點擊快捷指令按鈕（含 <span class="text-cyan-300 font-mono">workflow</span> 同步數據查詢），或於命令列輸入指令按 Enter 互動</p>
+        </div>
+
+        <!-- 終端機外框 -->
+        <div class="rounded-2xl border border-cyan-500/35 bg-[#070b14]/92 shadow-2xl shadow-cyan-950/80 overflow-hidden font-mono text-sm relative" style="-webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);">
+          
+          <!-- 視窗標題列 -->
+          <div class="bg-slate-900/90 px-4 py-3 border-b border-cyan-500/20 flex items-center justify-between select-none">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-rose-500/85 inline-block"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-500/85 inline-block"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-500/85 inline-block"></span>
+              <span class="ml-2 text-xs text-slate-400 font-mono tracking-wider truncate">luo@junyi-tech: ~ (zsh)</span>
+            </div>
+            <div class="flex items-center gap-2 text-xs text-cyan-400 shrink-0">
+              <span class="px-2 py-0.5 rounded bg-emerald-950/85 text-emerald-400 text-[10px] border border-emerald-500/35">SYNCED</span>
+            </div>
+          </div>
+
+          <!-- 快捷指令按鈕列 -->
+          <div class="bg-slate-900/55 px-3 sm:px-4 py-2.5 border-b border-slate-800/80 flex flex-wrap items-center gap-2 text-xs">
+            <span class="text-slate-400 text-[11px] mr-0.5">快捷指令:</span>
+            <button type="button" class="cmd-chip touch-target px-3 py-1.5 rounded-lg bg-slate-800/90 text-cyan-300 hover:bg-cyan-500 hover:text-slate-950 active:bg-cyan-500 active:text-slate-950 transition border border-cyan-500/30" data-cmd="help">help</button>
+            <button type="button" class="cmd-chip touch-target px-3 py-1.5 rounded-lg bg-slate-800/90 text-emerald-300 hover:bg-emerald-500 hover:text-slate-950 active:bg-emerald-500 active:text-slate-950 transition border border-emerald-500/30" data-cmd="about">about</button>
+            <button type="button" class="cmd-chip touch-target px-3 py-1.5 rounded-lg bg-slate-800/90 text-cyan-200 hover:bg-cyan-400 hover:text-slate-950 active:bg-cyan-400 active:text-slate-950 transition border border-cyan-400/35 font-bold" data-cmd="workflow">workflow</button>
+            <button type="button" class="cmd-chip touch-target px-3 py-1.5 rounded-lg bg-slate-800/90 text-blue-300 hover:bg-blue-500 hover:text-slate-950 active:bg-blue-500 active:text-slate-950 transition border border-blue-500/30" data-cmd="traits">traits</button>
+            <button type="button" class="cmd-chip touch-target px-3 py-1.5 rounded-lg bg-slate-800/90 text-sky-300 hover:bg-sky-500 hover:text-slate-950 active:bg-sky-500 active:text-slate-950 transition border border-sky-500/30" data-cmd="skills">skills</button>
+            <button type="button" class="cmd-chip touch-target px-3 py-1.5 rounded-lg bg-slate-800/90 text-purple-300 hover:bg-purple-500 hover:text-slate-950 active:bg-purple-500 active:text-slate-950 transition border border-purple-500/30" data-cmd="vision">vision</button>
+            <button type="button" class="cmd-chip touch-target px-3 py-1.5 rounded-lg bg-slate-800/90 text-amber-300 hover:bg-amber-500 hover:text-slate-950 active:bg-amber-500 active:text-slate-950 transition border border-amber-500/30" data-cmd="bedwars">bedwars</button>
+            <button type="button" class="cmd-chip touch-target px-3 py-1.5 rounded-lg bg-slate-800/90 text-rose-300 hover:bg-rose-500 hover:text-slate-950 active:bg-rose-500 active:text-slate-950 transition border border-rose-500/30" data-cmd="clear">clear</button>
+          </div>
+
+          <!-- 終端機輸出內容區 -->
+          <div id="terminal-body" class="p-4 sm:p-6 space-y-3 max-h-[340px] overflow-y-auto terminal-scanlines text-xs sm:text-sm">
+            <div class="text-emerald-400 font-mono leading-relaxed">
+              <p class="font-bold text-cyan-300">[SYSTEM] Welcome to Luo Xing-Yu's Interactive Portfolio Shell v3.5</p>
+              <p class="text-emerald-300/90 text-xs mt-1">學生身分：羅星宇（君毅高中）｜ 數據中心：WORKFLOW_STORE (Strict Calibration Synced)</p>
+              <p class="text-slate-400 text-xs mt-1">請點擊上方快捷指令按鈕，或輸入 <span class="text-cyan-300 font-bold">workflow</span>、<span class="text-cyan-300 font-bold">about</span>、<span class="text-cyan-300 font-bold">traits</span>、<span class="text-cyan-300 font-bold">skills</span>、<span class="text-cyan-300 font-bold">vision</span>、<span class="text-cyan-300 font-bold">bedwars</span>、<span class="text-cyan-300 font-bold">help</span> 查詢詳細資訊。</p>
+            </div>
+            
+            <div id="terminal-history" class="space-y-3"></div>
+          </div>
+
+          <!-- 終端機輸入列：強制 font-size: 16px 防止 iOS Safari 自動放大畫面 -->
+          <div class="bg-slate-900/80 px-3 sm:px-4 py-2.5 border-t border-cyan-500/20 flex items-center gap-2">
+            <span class="text-emerald-400 font-mono font-bold select-none whitespace-nowrap text-xs sm:text-sm">luo@junyi-tech:~$</span>
+            <input 
+              type="text" 
+              id="terminal-input" 
+              class="w-full min-h-[44px] bg-transparent border-none outline-none text-slate-100 font-mono text-[16px] leading-normal focus:ring-0 placeholder-slate-500"
+              placeholder="輸入指令 (workflow / about / traits / skills / help)..."
+              autocomplete="off"
+              autocapitalize="off"
+              autocorrect="off"
+              spellcheck="false"
+              enterkeyhint="send"
+            >
+            <button type="button" id="terminal-send-btn" aria-label="送出指令" class="touch-target px-3.5 py-2 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 hover:bg-cyan-500 hover:text-slate-950 active:bg-cyan-500 active:text-slate-950 font-mono text-xs shrink-0 transition">
+              執行
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. 未來展望 (Future Vision)
+         ==================================================================== -->
+    <section id="future" class="py-16 sm:py-22 px-4 sm:px-6 relative">
+      <div class="max-w-4xl mx-auto">
+        
+        <div class="relative rounded-3xl bg-gradient-to-r from-cyan-950/45 via-slate-900/85 to-purple-950/45 border border-cyan-500/30 p-8 sm:p-12 overflow-hidden shadow-2xl glass-panel">
+          
+          <div class="absolute -top-24 -right-24 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+          <div class="relative z-10 flex flex-col items-center text-center">
+            
+            <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 border border-cyan-400/35 flex items-center justify-center text-cyan-300 text-2xl mb-5 shadow-lg shadow-cyan-500/10">
+              <i class="fa-solid fa-flag-checkered"></i>
+            </div>
+
+            <div class="text-xs font-mono text-cyan-400 tracking-widest uppercase mb-2">Roadmap & Aspiration</div>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-white mb-5 tracking-tight">
+              未來展望 <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400">/ FUTURE_VISION</span>
+            </h2>
+
+            <p class="text-slate-200 text-base sm:text-lg leading-relaxed max-w-2xl font-normal">
+              「目前持續精進資訊素養與數位實作技能，期待未來在數位內容創作與軟體開發領域持續深耕，打造更多兼具實用性與創意的專案作品。」
+            </p>
+
+            <div class="mt-8 flex flex-wrap justify-center gap-2.5 sm:gap-3 font-mono text-xs">
+              <span class="px-3.5 py-1.5 rounded-lg bg-slate-950/80 border border-cyan-500/25 text-cyan-300">
+                <i class="fa-solid fa-code-branch mr-1.5 text-cyan-400"></i>持續自學實作
+              </span>
+              <span class="px-3.5 py-1.5 rounded-lg bg-slate-950/80 border border-blue-500/25 text-blue-300">
+                <i class="fa-solid fa-cube mr-1.5 text-blue-400"></i>數位內容創作
+              </span>
+              <span class="px-3.5 py-1.5 rounded-lg bg-slate-950/80 border border-purple-500/25 text-purple-300">
+                <i class="fa-solid fa-laptop-code mr-1.5 text-purple-400"></i>軟體開發深耕
+              </span>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. 興趣延伸：Hypixel Bedwars 機制拆解與實戰數據（寬敞旗艦與 2×2 卡片專區）
+         ==================================================================== -->
+    <section id="interests" class="py-18 sm:py-24 px-4 sm:px-6 relative">
+      <div class="max-w-6xl mx-auto space-y-8">
+        
+        <!-- 區塊標題與思維連結說明 -->
+        <div class="flex flex-col items-center text-center max-w-3xl mx-auto">
+          <div class="text-xs font-mono text-amber-400 tracking-widest uppercase mb-1.5 flex items-center gap-2">
+            <span class="w-6 h-[1px] bg-amber-400"></span>
+            Game Mechanics & Efficiency Analysis
+            <span class="w-6 h-[1px] bg-amber-400"></span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            興趣與延伸 <span class="text-cyan-400 text-xs sm:text-sm font-mono font-normal block sm:inline mt-1 sm:mt-0">// Hypixel Bedwars 機制拆解與實戰數據</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
+            將課餘競技視為系統工程的延伸實驗：透過<span class="text-cyan-300 font-semibold">資源經濟與成本計算</span>、<span class="text-sky-300 font-semibold">Rush 路線與時序最佳化</span>，以及<span class="text-purple-300 font-semibold">勝負關鍵指標（FK/D、BB/L）拆解</span>，呼應我在軟硬體參數調校與流程優化上的邏輯思維。
+          </p>
+        </div>
+
+        <!-- 1. 本人大號置頂全寬旗艦卡片：[MVP++] 2Sena -->
+        <div class="tilt-card rounded-3xl glass-panel border border-[#FFAA00]/45 p-6 sm:p-8 shadow-2xl shadow-amber-950/30 relative overflow-hidden">
+          <div class="absolute -right-16 -top-16 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="absolute -left-16 -bottom-16 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+          <!-- 頂部稱號與等級列 -->
+          <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-800/90">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="px-3 py-1 rounded-lg bg-amber-500/15 border border-[#FFAA00]/40 text-[#FFAA00] text-xs font-mono font-bold tracking-wider">
+                <i class="fa-solid fa-crown mr-1.5"></i>MAIN ACCOUNT // 本人大號
+              </span>
+              <span class="mc-nametag px-3.5 py-1.5 rounded-xl text-base sm:text-xl font-extrabold font-mono mc-shadow tracking-wide">
+                <span style="color: #FFAA00;">[MVP</span><span style="color: #FF55FF;">++</span><span style="color: #FFAA00;">] 2Sena</span>
+              </span>
+              <span class="px-2.5 py-1 rounded-lg bg-fuchsia-950/60 border border-[#FF55FF]/35 text-[11px] font-mono text-[#FF55FF]">
+                ++ 顏色：亮紫 Light Purple
+              </span>
+            </div>
+
+            <!-- 等級與經驗進度條 -->
+            <div class="flex flex-col sm:flex-row sm:items-center gap-3 font-mono">
+              <div class="flex items-center gap-2 bg-slate-950/85 border border-slate-800 px-3.5 py-2 rounded-xl">
+                <span class="text-xs text-slate-400">Bedwars 等級</span>
+                <span class="text-base sm:text-lg font-black mc-shadow">
+                  <span style="color: #55FF55;">[452</span><span style="color: #00AA00;">✦</span><span style="color: #55FF55;">]</span>
+                </span>
+              </div>
+              <div class="bg-slate-950/85 border border-slate-800 px-3.5 py-2 rounded-xl min-w-[200px]">
+                <div class="flex justify-between text-[11px] mb-1">
+                  <span class="text-slate-400">EXP 進度</span>
+                  <span class="text-emerald-300 font-bold">4,942 / 5,000 <span class="text-slate-400">(98.8%)</span></span>
+                </div>
+                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-[#55FF55] to-[#00f2fe] rounded-full" style="width: 98.84%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 核心戰績 4 大方格 -->
+          <div class="relative z-10 mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 font-mono">
+            <!-- 方格 1：勝場 / 敗場 / W/L -->
+            <div class="rounded-2xl bg-slate-950/75 border border-slate-800/90 p-4 flex flex-col justify-between">
+              <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
+                <span>勝場 / 敗場 (Wins)</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-950/80 border border-emerald-500/30 text-emerald-300 font-bold">W/L 0.41</span>
+              </div>
+              <div class="text-2xl sm:text-3xl font-black text-emerald-400 tracking-tight">2,923</div>
+              <div class="text-xs text-slate-400 mt-1.5">敗場：<span class="text-rose-300 font-semibold">7,069</span> 場</div>
+            </div>
+
+            <!-- 方格 2：最終擊殺 / 最終死亡 / FK/D -->
+            <div class="rounded-2xl bg-slate-950/75 border border-slate-800/90 p-4 flex flex-col justify-between">
+              <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
+                <span>最終擊殺 (Final Kills)</span>
+                <span class="px-2 py-0.5 rounded bg-amber-950/80 border border-[#FFAA00]/35 text-[#FFAA00] font-bold">FK/D 1.14</span>
+              </div>
+              <div class="text-2xl sm:text-3xl font-black text-[#FFAA00] tracking-tight">8,329</div>
+              <div class="text-xs text-slate-400 mt-1.5">最終死亡：<span class="text-slate-300 font-semibold">7,279</span> 次</div>
+            </div>
+
+            <!-- 方格 3：摧毀床數 / 被摧毀 / BB/L -->
+            <div class="rounded-2xl bg-slate-950/75 border border-slate-800/90 p-4 flex flex-col justify-between">
+              <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
+                <span>摧毀床數 (Beds Broken)</span>
+                <span class="px-2 py-0.5 rounded bg-cyan-950/80 border border-[#55FFFF]/35 text-[#55FFFF] font-bold">BB/L 0.65</span>
+              </div>
+              <div class="text-2xl sm:text-3xl font-black text-[#55FFFF] tracking-tight">4,867</div>
+              <div class="text-xs text-slate-400 mt-1.5">被摧毀床數：<span class="text-slate-300 font-semibold">7,505</span> 座</div>
+            </div>
+
+            <!-- 方格 4：總擊殺 / 總死亡 / K/D -->
+            <div class="rounded-2xl bg-slate-950/75 border border-slate-800/90 p-4 flex flex-col justify-between">
+              <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
+                <span>總擊殺 (Total Kills)</span>
+                <span class="px-2 py-0.5 rounded bg-purple-950/80 border border-purple-400/35 text-purple-300 font-bold">K/D 0.51</span>
+              </div>
+              <div class="text-2xl sm:text-3xl font-black text-purple-300 tracking-tight">17,293</div>
+              <div class="text-xs text-slate-400 mt-1.5">總死亡：<span class="text-slate-300 font-semibold">33,640</span> 次</div>
+            </div>
+          </div>
+
+          <!-- 六項資源收集總計列 -->
+          <div class="relative z-10 mt-5 pt-5 border-t border-slate-800/80">
+            <div class="text-xs font-mono text-slate-400 mb-3 flex items-center gap-2">
+              <i class="fa-solid fa-cubes text-cyan-400"></i>
+              <span>資源經濟累積總計（Resource Economy Metrics）</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 font-mono text-xs">
+              <div class="rounded-xl bg-slate-950/80 border border-slate-800 px-3 py-2.5">
+                <span class="text-slate-400 block text-[11px]">代幣 Tokens</span>
+                <span class="text-amber-300 font-bold text-sm">5.27M</span>
+              </div>
+              <div class="rounded-xl bg-slate-950/80 border border-slate-800 px-3 py-2.5">
+                <span class="text-slate-400 block text-[11px]">鐵錠 Iron</span>
+                <span class="text-slate-200 font-bold text-sm">2.04M</span>
+              </div>
+              <div class="rounded-xl bg-slate-950/80 border border-slate-800 px-3 py-2.5">
+                <span class="text-slate-400 block text-[11px]">金錠 Gold</span>
+                <span class="text-[#FFAA00] font-bold text-sm">205.90K</span>
+              </div>
+              <div class="rounded-xl bg-slate-950/80 border border-slate-800 px-3 py-2.5">
+                <span class="text-slate-400 block text-[11px]">鑽石 Diamond</span>
+                <span class="text-[#55FFFF] font-bold text-sm">24,573</span>
+              </div>
+              <div class="rounded-xl bg-slate-950/80 border border-slate-800 px-3 py-2.5">
+                <span class="text-slate-400 block text-[11px]">綠寶石 Emerald</span>
+                <span class="text-[#55FF55] font-bold text-sm">12,801</span>
+              </div>
+              <div class="rounded-xl bg-slate-950/80 border border-slate-800 px-3 py-2.5">
+                <span class="text-slate-400 block text-[11px]">夢境票券 Dreams</span>
+                <span class="text-fuchsia-300 font-bold text-sm">16,378</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. 實戰帶打戰績庫（標題 + 互動分類篩選標籤 + 2×2 寬敞 3D 傾斜毛玻璃卡片網格） -->
+        <div class="pt-4 space-y-5">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h3 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2.5">
+                <i class="fa-solid fa-layer-group text-cyan-400 text-base"></i>
+                <span>實戰帶打戰績庫</span>
+                <span class="text-xs font-mono text-slate-400 font-normal">// COACHING & BOOSTING ARCHIVE</span>
+              </h3>
+              <p class="text-xs text-slate-400 mt-1">針對不同帳號目標制定差異化路線與資源控場策略，達成極高勝率或穩定升星推進</p>
+            </div>
+
+            <!-- 互動分類篩選按鈕列 -->
+            <div class="flex flex-wrap items-center gap-2 font-mono text-xs" role="group" aria-label="實戰戰績分類篩選">
+              <button type="button" data-bw-filter="all" class="bw-filter-btn touch-target px-4 py-2 rounded-xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 shadow transition">
+                全部實戰紀錄 (4)
+              </button>
+              <button type="button" data-bw-filter="efficiency" class="bw-filter-btn touch-target px-4 py-2 rounded-xl font-medium glass-panel border border-slate-700/80 text-slate-300 hover:border-cyan-400/50 hover:text-cyan-300 transition">
+                高效率競技指標
+              </button>
+              <button type="button" data-bw-filter="veteran" class="bw-filter-btn touch-target px-4 py-2 rounded-xl font-medium glass-panel border border-slate-700/80 text-slate-300 hover:border-amber-400/50 hover:text-amber-300 transition">
+                高星數與大廳資歷
+              </button>
+            </div>
+          </div>
+
+          <!-- 2×2 寬敞響應式卡片網格 -->
+          <div id="bw-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            <!-- 卡片 1：[MVP++] Viation -->
+            <article data-bw-category="efficiency" class="bw-account-card tilt-card rounded-2xl glass-panel border border-slate-800/90 p-6 sm:p-7 flex flex-col justify-between gap-5 shadow-xl hover:border-[#FF5555]/45">
+              <div>
+                <!-- 頂部 Rank 稱號與星等 -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-800/80">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="mc-nametag px-3 py-1 rounded-lg text-sm sm:text-base font-extrabold font-mono mc-shadow">
+                      <span style="color: #FFAA00;">[MVP</span><span style="color: #FF5555;">++</span><span style="color: #FFAA00;">] Viation</span>
+                    </span>
+                    <span class="text-[11px] font-mono text-[#FF5555] bg-rose-950/50 border border-[#FF5555]/30 px-2 py-0.5 rounded">正紅 ++</span>
+                  </div>
+                  <div class="font-mono text-xs bg-slate-950/80 border border-slate-800 px-2.5 py-1 rounded-lg">
+                    <span class="text-slate-300 font-bold">[93<span style="color: #FFAA00;">☆</span>]</span>
+                    <span class="text-slate-400 ml-1.5">3,348/5,000</span>
+                  </div>
+                </div>
+
+                <!-- 戰術定位標籤 -->
+                <div class="mt-3.5 flex items-center justify-between text-xs font-mono">
+                  <span class="text-cyan-300 font-bold"><i class="fa-solid fa-bolt mr-1.5"></i>高勝率速攻指標（極致 FK/D & W/L）</span>
+                  <span class="text-slate-400">總模式數據</span>
+                </div>
+
+                <!-- 核心數據 4 方格 -->
+                <div class="mt-4 grid grid-cols-2 gap-3 font-mono">
+                  <div class="rounded-xl bg-slate-950/75 border border-slate-800/90 p-3.5">
+                    <span class="text-[11px] text-slate-400 block">FK/D 最終擊殺死比</span>
+                    <span class="text-xl sm:text-2xl font-black text-[#FFAA00]">17.5</span>
+                    <span class="text-[11px] text-slate-400 block mt-0.5">2,450 終殺 / 140 終死</span>
+                  </div>
+                  <div class="rounded-xl bg-slate-950/75 border border-slate-800/90 p-3.5">
+                    <span class="text-[11px] text-slate-400 block">W/L 勝敗比率</span>
+                    <span class="text-xl sm:text-2xl font-black text-[#55FFFF]">10.8</span>
+                    <span class="text-[11px] text-slate-400 block mt-0.5">1,318 勝 / 122 敗</span>
+                  </div>
+                  <div class="rounded-xl bg-slate-950/75 border border-slate-800/90 p-3.5">
+                    <span class="text-[11px] text-slate-400 block">BB/L 拆床效率</span>
+                    <span class="text-lg sm:text-xl font-bold text-emerald-400">3.11</span>
+                    <span class="text-[11px] text-slate-400 block mt-0.5">摧毀 573 床</span>
+                  </div>
+                  <div class="rounded-xl bg-slate-950/75 border border-slate-800/90 p-3.5">
+                    <span class="text-[11px] text-slate-400 block">K/D & 夢境票券</span>
+                    <span class="text-lg sm:text-xl font-bold text-purple-300">1.02</span>
+                    <span class="text-[11px] text-fuchsia-300 block mt-0.5">票券 28,121</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-slate-400">
+                <span>策略重點：控場壓制與零失誤終局收割</span>
+                <span class="text-[#FF5555] font-bold">EFFICIENCY</span>
+              </div>
+            </article>
+
+            <!-- 卡片 2：[MVP++] MR_Johku -->
+            <article data-bw-category="veteran" class="bw-account-card tilt-card rounded-2xl glass-panel border border-slate-800/90 p-6 sm:p-7 flex flex-col justify-between gap-5 shadow-xl hover:border-[#55FFFF]/45">
+              <div>
+                <!-- 頂部 Rank 稱號與星等 -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-800/80">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="mc-nametag px-3 py-1 rounded-lg text-sm sm:text-base font-extrabold font-mono mc-shadow">
+                      <span style="color: #FFAA00;">[MVP</span><span style="color: #55FFFF;">++</span><span style="color: #FFAA00;">] MR_Johku</span>
+                    </span>
+                    <span class="text-[11px] font-mono text-[#55FFFF] bg-cyan-950/60 border border-[#55FFFF]/30 px-2 py-0.5 rounded">天藍 ++</span>
+                  </div>
+                  <div class="font-mono text-xs bg-slate-950/80 border border-slate-800 px-2.5 py-1 rounded-lg">
+                    <span class="text-cyan-300 font-bold">395<span style="color: #FFAA00;">☆</span></span>
+                    <span class="text-slate-400 ml-1.5">3.2k/5k</span>
+                  </div>
+                </div>
+
+                <!-- 戰術定位標籤 -->
+                <div class="mt-3.5 flex items-center justify-between text-xs font-mono">
+                  <span class="text-[#55FFFF] font-bold"><i class="fa-solid fa-star mr-1.5"></i>高星數推進與社群活躍指標</span>
+                  <span class="text-slate-400">Ranks Gifted: 171</span>
+                </div>
+
+                <!-- 核心數據 4 方格 -->
+                <div class="mt-4 grid grid-cols-2 gap-3 font-mono">
+                  <div class="rounded-xl bg-slate-950/75 border border-slate-800/90 p-3.5">
+                    <span class="text-[11px] text-slate-400 block">Ranks Gifted 贈禮</span>
+                    <span class="text-xl sm:text-2xl font-black text-[#FFAA00]">171</span>
+                    <span class="text-[11px] text-slate-400 block mt-0.5">社群高活躍榮譽</span>
+                  </div>
+                  <div class="rounded-xl bg-slate-950/75 border border-slate-800/90 p-3.5">
+                    <span class="text-[11px] text-slate-400 block">總擊殺 (Total Kills)</span>
+                    <span class="text-xl sm:text-2xl font-black text-cyan-300">16,233</span>
+                    <span class="text-[11px] text-slate-400 block mt-0.5">高強度對局累積</span>
+                  </div>
+                  <div class="rounded-xl bg-slate-950/75 border border-slate-800/90 p-3.5">
+                    <span class="text-[11px] text-slate-400 block">總勝場 (Wins)</span>
+                    <span class="text-lg sm:text-xl font-bold text-emerald-400">1,708</span>
+                    <span class="text-[11px] text-slate-400 block mt-0.5">395 星高階對局</span>
+                  </div>
+                  <div class="rounded-xl bg-slate-950/75 border border-slate-800/90 p-3.5">
+                    <span class="text-[11px] text-slate-400 block">Tokens / 夢境票券</span>
+                    <span class="text-lg sm:text-xl font-bold text-purple-300">142,270</span>
+                    <span class="text-[11px] text-fuchsia-300 block mt-0.5">票券 58,662 / 100k</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-slate-400">
+                <span>策略重點：高星段位穩定上分與資源管理</span>
+                <span class="text-[#55FFFF] font-bold">HIGH STAR</span>
+              </div>
+            </article>
+
+            <!-- 卡片 3：[MVP+] Unrepair -->
+            <article data-bw-category="efficiency" class="bw-account-card tilt-card rounded-2xl glass-panel border border-slate-800/90 p-6 sm:p-7 flex flex-col justify-between gap-5 shadow-xl hover:border-[#00AA00]/50">
+              <div>
+                <!-- 頂部 Rank 稱號與星等 -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-800/80">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="mc-nametag px-3 py-1 rounded-lg text-sm sm:text-base font-extrabold font-mono mc-shadow">
+                      <span style="color: #55FFFF;">[MVP</span><span style="color: #00AA00;">+</span><span style="color: #55FFFF;">] Unrepair</span>
+                    </span>
+                    <span class="text-[11px] font-mono text-[#55FF55] bg-emerald-950/60 border border-[#00AA00]/45 px-2 py-0.5 rounded">深綠 +</span>
+                  </div>
+                  <div class="font-mono text-xs bg-slate-950/80 border border-slate-800 px-2.5 py-1 rounded-lg">
+                    <span class="text-slate-200 font-bold">[174<span style="color: #FFAA00;">☆</span>]</span>
+                    <span class="text-slate-400 ml-1.5">3,044/5,000</span>
+                  </div>
+                </div>
+
+                <!-- 戰術定位標籤 -->
+                <div class="mt-3.5 flex items-center justify-between text-xs font-mono">
+                  <span class="text-emerald-300 font-bold"><i class="fa-solid fa-hammer mr-1.5"></i>高頻破床與快節奏推進型</span>
+                  <span class="text-slate-400">總模式數據</span>
+                </div>
+
+                <!-- 核心數據 4 方格 -->
+                <div class="mt-4 grid grid-cols-2 gap-3 font-mono">
+                  <div class="rounded-xl bg-slate-950/75 border border-slate-800/90 p-3.5">
+                    <span class="text-[11px] text-slate-400 block">摧毀床數 (Beds Broken)</span>
+                    <span class="text-xl sm:text-2xl font-black text-blue-300">3,843</span>
+                    <span class="text-[11px] text-cyan-300 block mt-0.5">BB/L 1.49</span>
+                  </div>
+                  <div class="rounded-xl bg-slate-950/75 border border-slate-800/90 p-3.5">
+                    <span class="text-[11px] text-slate-400 block">最終擊殺 (Final Kills)</span>
+                    <span class="text-xl sm:text-2xl font-black text-[#FFAA00]">5,300</span>
+                    <span class="text-[11px] text-emerald-300 block mt-0.5">FK/D 2.2</span>
+                  </div>
+                  <div class="rounded-xl bg-slate-950/75 border border-slate-800/90 p-3.5">
+                    <span class="text-[11px] text-slate-400 block">勝場 / 總擊殺</span>
+                    <span class="text-lg sm:text-xl font-bold text-emerald-400">1,255 勝</span>
+                    <span class="text-[11px] text-slate-400 block mt-0.5">W/L 0.48 · 總殺 9,356</span>
+                  </div>
+                  <div class="rounded-xl bg-slate-950/75 border border-slate-800/90 p-3.5">
+                    <span class="text-[11px] text-slate-400 block">核心資源累積</span>
+                    <span class="text-lg sm:text-xl font-bold text-amber-300">994.13K</span>
+                    <span class="text-[11px] text-slate-300 block mt-0.5">鐵錠收集 650.61K</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-slate-400">
+                <span>策略重點：極限 Rush 路徑規劃與速拆破防</span>
+                <span class="text-[#55FF55] font-bold">BED BREAKER</span>
+              </div>
+            </article>
+
+            <!-- 卡片 4：[MVP++] naibai_ovo [❤] -->
+            <article data-bw-category="veteran" class="bw-account-card tilt-card rounded-2xl glass-panel border border-slate-800/90 p-6 sm:p-7 flex flex-col justify-between gap-5 shadow-xl hover:border-[#FF5555]/45">
+              <div>
+                <!-- 頂部 Rank 稱號與元老標籤 -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-800/80">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="mc-nametag px-3 py-1 rounded-lg text-sm sm:text-base font-extrabold font-mono mc-shadow">
+                      <span style="color: #FFAA00;">[MVP</span><span style="color: #FF5555;">++</span><span style="color: #FFAA00;">] naibai_ovo [</span><span style="color: #FF5555;">❤</span><span style="color: #FFAA00;">]</span>
+                    </span>
+                    <span class="text-[11px] font-mono text-[#FF5555] bg-rose-950/50 border border-[#FF5555]/30 px-2 py-0.5 rounded">正紅 ++</span>
+                  </div>
+                  <div class="font-mono text-xs bg-slate-950/80 border border-slate-800 px-2.5 py-1 rounded-lg text-cyan-300">
+                    2015/12/28 首登
+                  </div>
+                </div>
+
+                <!-- 戰術定位標籤 -->
+                <div class="mt-3.5 flex items-center justify-between text-xs font-mono">
+                  <span class="text-purple-300 font-bold"><i class="fa-solid fa-medal mr-1.5"></i>大廳綜合數據 (General) & 元老資歷</span>
+                  <span class="text-slate-400">10+ 年元老帳號</span>
+                </div>
+
+                <!-- 核心數據 4 方格 -->
+                <div class="mt-4 grid grid-cols-2 gap-3 font-mono">
+                  <div class="rounded-xl bg-slate-950/75 border border-slate-800/90 p-3.5">
+                    <span class="text-[11px] text-slate-400 block">大廳等級 (Network Lv)</span>
+                    <span class="text-xl sm:text-2xl font-black text-[#FFAA00]">168.82</span>
+                    <span class="text-[11px] text-slate-400 block mt-0.5">全服綜合經驗等級</span>
+                  </div>
+                  <div class="rounded-xl bg-slate-950/75 border border-slate-800/90 p-3.5">
+                    <span class="text-[11px] text-slate-400 block">成就點數 (Achievement)</span>
+                    <span class="text-xl sm:text-2xl font-black text-cyan-300">4,730</span>
+                    <span class="text-[11px] text-slate-400 block mt-0.5">多模式深度解鎖</span>
+                  </div>
+                  <div class="rounded-xl bg-slate-950/75 border border-slate-800/90 p-3.5">
+                    <span class="text-[11px] text-slate-400 block">人品值 (Karma)</span>
+                    <span class="text-lg sm:text-xl font-bold text-fuchsia-400">3.84M</span>
+                    <span class="text-[11px] text-slate-400 block mt-0.5">長期高活躍累積</span>
+                  </div>
+                  <div class="rounded-xl bg-slate-950/75 border border-slate-800/90 p-3.5">
+                    <span class="text-[11px] text-slate-400 block">任務 & 挑戰完成數</span>
+                    <span class="text-lg sm:text-xl font-bold text-emerald-400">2,282 任務</span>
+                    <span class="text-[11px] text-emerald-300/80 block mt-0.5">挑戰達成 3,366 次</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-slate-400">
+                <span>策略重點：跨模式任務排程與系統化成就解鎖</span>
+                <span class="text-purple-300 font-bold">VETERAN 2015</span>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 浮動回到頂部按鈕（計入安全區域右/下邊距與 44px+ 觸控熱區） -->
+  <button id="back-to-top" type="button" aria-label="回到頂部" class="touch-target safe-back-to-top fixed z-40 w-11 h-11 rounded-xl bg-slate-900/90 border border-cyan-400/50 text-cyan-300 shadow-lg shadow-cyan-500/20 flex items-center justify-center opacity-0 pointer-events-none translate-y-3 transition-all duration-300 active:scale-95 hover:bg-cyan-500 hover:text-slate-950" style="-webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);">
+    <i class="fa-solid fa-chevron-up text-sm"></i>
+  </button>
+
+  <!-- 頁尾（計入底部 Home 橫條與手勢列安全區域） -->
+  <footer class="border-t border-slate-800/80 bg-[#070b14] pt-8 safe-footer relative z-10 text-center text-xs text-slate-500 font-mono">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="text-slate-300 font-medium">
+        © 2026 羅星宇 ｜ 君毅高中 自主學習作品集
+      </div>
+      <div class="text-slate-500">
+        HTML5 Canvas · CSS3 3D Transform · WORKFLOW_STORE Sync
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ====================================================================
+       單一數據來源同步引擎 (WORKFLOW_STORE — Single Source of Truth)
+       - 統一管理四維能力雷達圖、3 模式探索狀態、AI 工作流四階段嚴格評分
+       - 任何一處狀態切換皆即時同步更新首頁雷達圖、統計圖表與終端機輸出
+       ==================================================================== */
+    const WORKFLOW_STORE = {
+      state: {
+        activeMode: 'optimize',      // 'optimize' | 'ai' | 'logic'
+        chartView: 'compare',        // 'compare' | 'manual' | 'ai'
+        selectedStageId: 'stage1',   // 'stage1' | 'stage2' | 'stage3' | 'stage4'
+      },
+
+      // 四維能力基準與嚴格評分（杜絕灌水，均分 80.3 / 100）
+      radarBase: {
+        inquiry:  { label: '自主探究力',       manual: 64, ai: 76 },
+        debug:    { label: '除錯與排錯思維',   manual: 67, ai: 79 },
+        optimize: { label: '流程與參數優化',   manual: 70, ai: 82 },
+        ai:       { label: '數位工具與 AI 整合', manual: 58, ai: 84 }
+      },
+
+      // 三種探索模式對雷達微調與指令遙測的連動映射
+      modes: {
+        optimize: {
+          tag: '[MODE 01] 系統參數調校 & 效能優化',
+          cmd: '$ sysctl --optimize --profile=junyi-exploration --strict-score',
+          linkedStage: 'stage4',
+          // 對應基準嚴格分數：76 / 79 / 82 / 84 (均分 80.3)
+          scores: { inquiry: 76, debug: 79, optimize: 82, ai: 84 }
+        },
+        ai: {
+          tag: '[MODE 02] 程式實作 & AI 輔助開發流',
+          cmd: '$ ai-workflow --sync-store --calibrate=strict --gain=+16.2',
+          linkedStage: 'stage2',
+          scores: { inquiry: 78, debug: 79, optimize: 81, ai: 85 }
+        },
+        logic: {
+          tag: '[MODE 03] 機制拆解 & 跨裝置響應式架構',
+          cmd: '$ audit --rwd-viewport --inspect-dom --strict-calibration',
+          linkedStage: 'stage3',
+          scores: { inquiry: 77, debug: 81, optimize: 82, ai: 82 }
+        }
+      },
+
+      // 四階段嚴格評分明細（加權均分：純手動 64.3 -> AI 協作 80.5，增益 +16.2）
+      stages: [
+        {
+          id: 'stage1',
+          shortLabel: '01 架構企劃',
+          code: 'STAGE 01 // WEIGHT 25%',
+          title: '階段 01｜架構與文案企劃',
+          weight: 0.25,
+          manual: 68,
+          ai: 81,
+          evidence: '完成單頁 Sitemap 規劃與三段式自介文案重構，將個人經歷轉化為具體行動指標。',
+          deduction: '資訊架構清晰，但初版資訊密度控管仍需反覆精簡（未達 90 分標準，故嚴格核定 81 分）。'
+        },
+        {
+          id: 'stage2',
+          shortLabel: '02 特效實作',
+          code: 'STAGE 02 // WEIGHT 25%',
+          title: '階段 02｜前端語法與特效實作',
+          weight: 0.25,
+          manual: 56,
+          ai: 78,
+          evidence: '整合 HTML5 Canvas 粒子網絡、打字機動效、3D 傾斜卡片與互動終端機並理解核心邏輯。',
+          deduction: '能理解並修改 HTML/CSS/JS 與 Canvas 參數，但獨立從零手寫複雜數學動畫與大型架構仍高度依賴 AI 協作。'
+        },
+        {
+          id: 'stage3',
+          shortLabel: '03 RWD 適配',
+          code: 'STAGE 03 // WEIGHT 25%',
+          title: '階段 03｜RWD 跨裝置響應適配',
+          weight: 0.25,
+          manual: 62,
+          ai: 79,
+          evidence: '導入 iOS/Android 安全區域邊距（env safe-area）、100dvh 動態視窗高度與 44px+ 觸控熱區。',
+          deduction: '完成 iOS/Android 安全區域與斷點適配，但極端螢幕尺寸邊界測試經驗仍可再累積。'
+        },
+        {
+          id: 'stage4',
+          shortLabel: '04 除錯調校',
+          code: 'STAGE 04 // WEIGHT 25%',
+          title: '階段 04｜除錯排解與效能調校',
+          weight: 0.25,
+          manual: 71,
+          ai: 84,
+          evidence: '透過 DevTools 控制變因排查跑位與中鍵捲動干擾（overflow-x: clip），並優化行動端粒子數量。',
+          deduction: '善用 DevTools 控制變因排查跑位與效能瓶頸，但自動化測試工具尚未導入。'
+        }
+      ],
+
+      // 計算加權總分
+      getWeightedTotals() {
+        let manualSum = 0;
+        let aiSum = 0;
+        this.stages.forEach(s => {
+          manualSum += s.manual * s.weight;
+          aiSum += s.ai * s.weight;
+        });
+        const manualAvg = Number(manualSum.toFixed(1));
+        const aiAvg = Number(aiSum.toFixed(1));
+        const gain = Number((aiAvg - manualAvg).toFixed(1));
+        const pct = ((gain / manualAvg) * 100).toFixed(1);
+        return { manualAvg, aiAvg, gain, pct };
+      },
+
+      // 計算四維雷達均分
+      getRadarAverage(scoresObj) {
+        const vals = Object.values(scoresObj);
+        const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+        return avg.toFixed(1);
+      },
+
+      // 觸發全站 UI 同步渲染
+      syncAll() {
+        const modeObj = this.modes[this.state.activeMode];
+        const totals = this.getWeightedTotals();
+        const isManualOnly = this.state.chartView === 'manual';
+
+        // 1. 決定雷達圖顯示分數（若統計圖切換至「純手動基準」，雷達圖同步顯示純手動基準分數）
+        const activeRadarScores = isManualOnly
+          ? {
+              inquiry: this.radarBase.inquiry.manual,
+              debug: this.radarBase.debug.manual,
+              optimize: this.radarBase.optimize.manual,
+              ai: this.radarBase.ai.manual
+            }
+          : modeObj.scores;
+
+        const radarAvg = this.getRadarAverage(activeRadarScores);
+        const radarAvgEl = document.getElementById('radar-avg-score');
+        if (radarAvgEl) radarAvgEl.textContent = radarAvg;
+
+        // 更新四維進度條與文字
+        ['inquiry', 'debug', 'optimize', 'ai'].forEach(key => {
+          const val = activeRadarScores[key];
+          const valEl = document.getElementById(`radar-val-${key}`);
+          const barEl = document.getElementById(`radar-bar-${key}`);
+          if (valEl) valEl.textContent = `${val} / 100`;
+          if (barEl) barEl.style.width = `${val}%`;
+        });
+
+        // 計算並更新 SVG 雷達多邊形座標 (中心 110,110，最大半徑 88)
+        const center = 110;
+        const maxR = 88;
+        const mapCoord = (score, axis) => {
+          const r = (score / 100) * maxR;
+          if (axis === 'top') return { x: center, y: +(center - r).toFixed(1) };
+          if (axis === 'right') return { x: +(center + r).toFixed(1), y: center };
+          if (axis === 'bottom') return { x: center, y: +(center + r).toFixed(1) };
+          return { x: +(center - r).toFixed(1), y: center };
+        };
+
+        const pTop = mapCoord(activeRadarScores.inquiry, 'top');
+        const pRight = mapCoord(activeRadarScores.debug, 'right');
+        const pBottom = mapCoord(activeRadarScores.optimize, 'bottom');
+        const pLeft = mapCoord(activeRadarScores.ai, 'left');
+
+        const activePoly = document.getElementById('radar-active-poly');
+        if (activePoly) {
+          activePoly.setAttribute('points', `${pTop.x},${pTop.y} ${pRight.x},${pRight.y} ${pBottom.x},${pBottom.y} ${pLeft.x},${pLeft.y}`);
+        }
+        const dotTop = document.getElementById('radar-dot-top');
+        const dotRight = document.getElementById('radar-dot-right');
+        const dotBottom = document.getElementById('radar-dot-bottom');
+        const dotLeft = document.getElementById('radar-dot-left');
+        if (dotTop) { dotTop.setAttribute('cx', pTop.x); dotTop.setAttribute('cy', pTop.y); }
+        if (dotRight) { dotRight.setAttribute('cx', pRight.x); dotRight.setAttribute('cy', pRight.y); }
+        if (dotBottom) { dotBottom.setAttribute('cx', pBottom.x); dotBottom.setAttribute('cy', pBottom.y); }
+        if (dotLeft) { dotLeft.setAttribute('cx', pLeft.x); dotLeft.setAttribute('cy', pLeft.y); }
+
+        // 基準虛線多邊形
+        const bTop = mapCoord(this.radarBase.inquiry.manual, 'top');
+        const bRight = mapCoord(this.radarBase.debug.manual, 'right');
+        const bBottom = mapCoord(this.radarBase.optimize.manual, 'bottom');
+        const bLeft = mapCoord(this.radarBase.ai.manual, 'left');
+        const basePoly = document.getElementById('radar-baseline-poly');
+        if (basePoly) {
+          basePoly.setAttribute('points', `${bTop.x},${bTop.y} ${bRight.x},${bRight.y} ${bBottom.x},${bBottom.y} ${bLeft.x},${bLeft.y}`);
+        }
+
+        // 2. 更新 Hero 儀表板文字與模式按鈕樣式
+        const modeTagEl = document.getElementById('core-mode-tag');
+        const modeCmdEl = document.getElementById('core-mode-cmd');
+        const coreAvgEl = document.getElementById('core-workflow-avg');
+        if (modeTagEl) modeTagEl.textContent = modeObj.tag;
+        if (modeCmdEl) modeCmdEl.textContent = modeObj.cmd;
+        if (coreAvgEl) coreAvgEl.textContent = isManualOnly ? totals.manualAvg.toFixed(1) : totals.aiAvg.toFixed(1);
+
+        document.querySelectorAll('.core-mode-btn').forEach(btn => {
+          const isSelected = btn.getAttribute('data-core-mode') === this.state.activeMode;
+          if (isSelected) {
+            btn.className = 'core-mode-btn touch-target py-2 px-2 rounded-lg font-bold transition text-slate-950 bg-gradient-to-r from-cyan-400 to-blue-400 shadow';
+          } else {
+            btn.className = 'core-mode-btn touch-target py-2 px-2 rounded-lg font-medium text-slate-400 hover:text-cyan-300 transition';
+          }
+        });
+
+        // 3. 更新統計圖上方加權總分三卡與檢視按鈕
+        const manualTotalEl = document.getElementById('stat-total-manual');
+        const aiTotalEl = document.getElementById('stat-total-ai');
+        const gainTotalEl = document.getElementById('stat-total-gain');
+        const pctTotalEl = document.getElementById('stat-total-pct');
+        if (manualTotalEl) manualTotalEl.textContent = totals.manualAvg.toFixed(1);
+        if (aiTotalEl) aiTotalEl.textContent = totals.aiAvg.toFixed(1);
+        if (gainTotalEl) gainTotalEl.textContent = `+${totals.gain.toFixed(1)}`;
+        if (pctTotalEl) pctTotalEl.textContent = `(+${totals.pct}%)`;
+
+        document.querySelectorAll('.chart-view-btn').forEach(btn => {
+          const isSelected = btn.getAttribute('data-chart-view') === this.state.chartView;
+          if (isSelected) {
+            btn.className = 'chart-view-btn touch-target px-3.5 py-2 rounded-lg font-bold bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 transition';
+          } else {
+            btn.className = 'chart-view-btn touch-target px-3.5 py-2 rounded-lg font-medium text-slate-400 hover:text-slate-200 transition';
+          }
+        });
+
+        // 4. 繪製 SVG 雙組對比長條圖 + 效率增益折線疊加圖
+        this.renderWorkflowChartSVG();
+
+        // 5. 更新階段快速選擇鈕與右側嚴格扣分診斷詳情
+        this.renderStageDetails();
+      },
+
+      renderWorkflowChartSVG() {
+        const barsLayer = document.getElementById('workflow-bars-layer');
+        const lineLayer = document.getElementById('workflow-line-layer');
+        if (!barsLayer || !lineLayer) return;
+
+        const view = this.state.chartView;
+        const selectedId = this.state.selectedStageId;
+        const baseY = 230;
+        const chartHeight = 200; // 0~100 對應 y=230~30 (每 1 分 = 2px)
+        const colCenters = [118, 248, 378, 508];
+
+        let barsHtml = '';
+        const aiLinePoints = [];
+        const manualLinePoints = [];
+
+        this.stages.forEach((stage, idx) => {
+          const cx = colCenters[idx];
+          const isSelected = stage.id === selectedId;
+          const mHeight = stage.manual * 2;
+          const aHeight = stage.ai * 2;
+          const mY = baseY - mHeight;
+          const aY = baseY - aHeight;
+
+          manualLinePoints.push({ x: cx - 18, y: mY, val: stage.manual });
+          aiLinePoints.push({ x: cx + 18, y: aY, val: stage.ai });
+
+          // 選中階段高亮背景框
+          if (isSelected) {
+            barsHtml += `<rect x="${cx - 52}" y="22" width="104" height="238" rx="10" fill="rgba(0,242,254,0.06)" stroke="rgba(0,242,254,0.35)" stroke-width="1"/>`;
+          }
+
+          // 純手動基準長條
+          if (view === 'compare' || view === 'manual') {
+            const barX = view === 'manual' ? cx - 16 : cx - 34;
+            barsHtml += `
+              <rect class="svg-stage-trigger cursor-pointer transition-all duration-300" data-stage-id="${stage.id}"
+                x="${barX}" y="${mY}" width="32" height="${mHeight}" rx="5"
+                fill="${isSelected ? '#94a3b8' : '#475569'}" opacity="${view === 'manual' ? '0.95' : '0.85'}"/>
+              <text x="${barX + 16}" y="${mY - 6}" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">${stage.manual}</text>
+            `;
+          }
+
+          // AI 輔助工作流長條
+          if (view === 'compare' || view === 'ai') {
+            const barX = view === 'ai' ? cx - 16 : cx + 2;
+            barsHtml += `
+              <rect class="svg-stage-trigger cursor-pointer transition-all duration-300" data-stage-id="${stage.id}"
+                x="${barX}" y="${aY}" width="32" height="${aHeight}" rx="5"
+                fill="${isSelected ? 'url(#aiBarGradActive)' : 'url(#aiBarGrad)'}"/>
+              <text x="${barX + 16}" y="${aY - 6}" text-anchor="middle" fill="#55FFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800">${stage.ai}</text>
+            `;
+          }
+
+          // X 軸階段標籤
+          barsHtml += `
+            <text class="svg-stage-trigger cursor-pointer" data-stage-id="${stage.id}"
+              x="${cx}" y="250" text-anchor="middle" fill="${isSelected ? '#00f2fe' : '#94a3b8'}"
+              font-family="Noto Sans TC, sans-serif" font-size="11" font-weight="${isSelected ? '800' : '500'}">
+              ${stage.shortLabel}
+            </text>
+          `;
+
+          // 透明大熱區方便點擊/觸控切換階段
+          barsHtml += `<rect class="svg-stage-trigger cursor-pointer" data-stage-id="${stage.id}" x="${cx - 52}" y="22" width="104" height="245" fill="transparent"/>`;
+        });
+
+        barsLayer.innerHTML = barsHtml;
+
+        // 疊加趨勢折線
+        let lineHtml = '';
+        if (view === 'compare' || view === 'ai') {
+          const pts = aiLinePoints.map(p => `${view === 'ai' ? p.x - 18 : p.x},${p.y}`).join(' ');
+          lineHtml += `<polyline fill="none" stroke="#00f2fe" stroke-width="2" stroke-dasharray="4 3" opacity="0.85" points="${pts}"/>`;
+          aiLinePoints.forEach((p, i) => {
+            const px = view === 'ai' ? p.x - 18 : p.x;
+            const isSel = this.stages[i].id === selectedId;
+            lineHtml += `<circle cx="${px}" cy="${p.y}" r="${isSel ? 5 : 3.5}" fill="#0a0f1d" stroke="#00f2fe" stroke-width="2"/>`;
+          });
+        } else if (view === 'manual') {
+          const pts = manualLinePoints.map(p => `${p.x + 18},${p.y}`).join(' ');
+          lineHtml += `<polyline fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3" points="${pts}"/>`;
+          manualLinePoints.forEach((p, i) => {
+            const isSel = this.stages[i].id === selectedId;
+            lineHtml += `<circle cx="${p.x + 18}" cy="${p.y}" r="${isSel ? 5 : 3.5}" fill="#0a0f1d" stroke="#cbd5e1" stroke-width="2"/>`;
+          });
+        }
+
+        lineLayer.innerHTML = lineHtml;
+
+        // 綁定 SVG 階段點擊事件
+        barsLayer.querySelectorAll('.svg-stage-trigger').forEach(el => {
+          el.addEventListener('click', () => {
+            const stId = el.getAttribute('data-stage-id');
+            if (stId) {
+              this.state.selectedStageId = stId;
+              this.syncAll();
+            }
+          });
+        });
+      },
+
+      renderStageDetails() {
+        const stage = this.stages.find(s => s.id === this.state.selectedStageId) || this.stages[0];
+        const diff = stage.ai - stage.manual;
+        const pct = ((diff / stage.manual) * 100).toFixed(1);
+
+        const codeEl = document.getElementById('detail-stage-code');
+        const gainEl = document.getElementById('detail-stage-gain');
+        const titleEl = document.getElementById('detail-stage-title');
+        const mScoreEl = document.getElementById('detail-manual-score');
+        const mBarEl = document.getElementById('detail-manual-bar');
+        const aScoreEl = document.getElementById('detail-ai-score');
+        const aBarEl = document.getElementById('detail-ai-bar');
+        const evEl = document.getElementById('detail-evidence');
+        const dedEl = document.getElementById('detail-deduction');
+
+        if (codeEl) codeEl.textContent = stage.code;
+        if (gainEl) gainEl.textContent = `增益 +${diff} 分 (+${pct}%)`;
+        if (titleEl) titleEl.textContent = stage.title;
+        if (mScoreEl) mScoreEl.textContent = `${stage.manual} / 100`;
+        if (mBarEl) mBarEl.style.width = `${stage.manual}%`;
+        if (aScoreEl) aScoreEl.textContent = `${stage.ai} / 100`;
+        if (aBarEl) aBarEl.style.width = `${stage.ai}%`;
+        if (evEl) evEl.textContent = stage.evidence;
+        if (dedEl) dedEl.textContent = stage.deduction;
+
+        // 渲染底部四階段切換按鈕列
+        const btnWrap = document.getElementById('stage-selector-btns');
+        if (btnWrap) {
+          btnWrap.innerHTML = this.stages.map(s => {
+            const active = s.id === stage.id;
+            return `<button type="button" data-stage-btn="${s.id}" class="touch-target px-2.5 py-2 rounded-lg border text-center transition ${
+              active
+                ? 'bg-cyan-500/20 border-cyan-400 text-cyan-200 font-bold shadow'
+                : 'bg-slate-900/75 border-slate-800 text-slate-400 hover:border-slate-700 hover:text-slate-200'
+            }">${s.shortLabel}</button>`;
+          }).join('');
+
+          btnWrap.querySelectorAll('button[data-stage-btn]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              this.state.selectedStageId = btn.getAttribute('data-stage-btn');
+              this.syncAll();
+            });
+          });
+        }
+      },
+
+      init() {
+        // 綁定 Hero 模式切換按鈕
+        document.querySelectorAll('.core-mode-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const mode = btn.getAttribute('data-core-mode');
+            if (mode && this.modes[mode]) {
+              this.state.activeMode = mode;
+              this.state.selectedStageId = this.modes[mode].linkedStage;
+              this.syncAll();
+            }
+          });
+        });
+
+        // 綁定統計圖檢視模式按鈕
+        document.querySelectorAll('.chart-view-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const view = btn.getAttribute('data-chart-view');
+            if (view) {
+              this.state.chartView = view;
+              this.syncAll();
+            }
+          });
+        });
+
+        // 首頁「啟動終端機」按鈕：平滑滾動並自動聚焦輸入框
+        const focusTermBtn = document.getElementById('hero-focus-terminal-btn');
+        if (focusTermBtn) {
+          focusTermBtn.addEventListener('click', () => {
+            const termSec = document.getElementById('terminal');
+            const termInput = document.getElementById('terminal-input');
+            if (termSec) termSec.scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => {
+              if (termInput) termInput.focus({ preventScroll: true });
+            }, 450);
+          });
+        }
+
+        // 初次同步渲染
+        this.syncAll();
+      }
+    };
+
+    WORKFLOW_STORE.init();
+
+    /* ====================================================================
+       0.5 興趣與延伸（Hypixel Bedwars）分類篩選器
+       ==================================================================== */
+    (function initBedwarsFilter() {
+      const filterBtns = document.querySelectorAll('.bw-filter-btn');
+      const cards = document.querySelectorAll('.bw-account-card');
+
+      if (!filterBtns.length || !cards.length) return;
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const category = btn.getAttribute('data-bw-filter');
+
+          // 更新按鈕外觀
+          filterBtns.forEach(b => {
+            const isActive = b === btn;
+            if (isActive) {
+              b.className = 'bw-filter-btn touch-target px-4 py-2 rounded-xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 shadow transition';
+            } else {
+              b.className = 'bw-filter-btn touch-target px-4 py-2 rounded-xl font-medium glass-panel border border-slate-700/80 text-slate-300 hover:border-cyan-400/50 hover:text-cyan-300 transition';
+            }
+          });
+
+          // 篩選顯示對應卡片
+          cards.forEach(card => {
+            const cardCat = card.getAttribute('data-bw-category');
+            if (category === 'all' || cardCat === category) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+    })();
+
+    /* ====================================================================
+       0. 頂部閱讀進度條 (Scroll Progress Bar)、手機版抽屜選單 & 回到頂部
+       ==================================================================== */
+    (function initScrollAndNav() {
+      const progressBar = document.getElementById('scroll-progress-bar');
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const drawer = document.getElementById('mobile-drawer');
+      const backdrop = document.getElementById('mobile-backdrop');
+      const navLinks = document.querySelectorAll('.mobile-nav-link');
+      const backToTopBtn = document.getElementById('back-to-top');
+      let isOpen = false;
+
+      function handleScroll() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        if (progressBar && docHeight > 0) {
+          const progress = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+          progressBar.style.width = `${progress}%`;
+        }
+
+        if (backToTopBtn) {
+          if (scrollTop > 360) {
+            backToTopBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
+          } else {
+            backToTopBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
+          }
+        }
+      }
+
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+
+      if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      function openMenu() {
+        isOpen = true;
+        menuBtn.classList.add('menu-open');
+        menuBtn.setAttribute('aria-expanded', 'true');
+        drawer.classList.remove('hidden');
+        backdrop.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          drawer.classList.remove('-translate-y-4', 'opacity-0');
+          backdrop.classList.remove('opacity-0');
+        });
+      }
+
+      function closeMenu() {
+        if (!isOpen) return;
+        isOpen = false;
+        menuBtn.classList.remove('menu-open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        drawer.classList.add('-translate-y-4', 'opacity-0');
+        backdrop.classList.add('opacity-0');
+        setTimeout(() => {
+          if (!isOpen) {
+            drawer.classList.add('hidden');
+            backdrop.classList.add('hidden');
+          }
+        }, 280);
+      }
+
+      if (menuBtn && drawer && backdrop) {
+        menuBtn.addEventListener('click', () => {
+          isOpen ? closeMenu() : openMenu();
+        });
+
+        backdrop.addEventListener('click', closeMenu);
+
+        navLinks.forEach(link => {
+          link.addEventListener('click', () => {
+            closeMenu();
+          });
+        });
+
+        window.addEventListener('resize', () => {
+          if (window.innerWidth >= 768 && isOpen) {
+            closeMenu();
+          }
+        });
+      }
+    })();
+
+    /* ====================================================================
+       1. CANVAS 科技粒子網絡背景 (HTML5 Canvas Particles)
+       ==================================================================== */
+    (function initParticleSystem() {
+      const canvas = document.getElementById('bg-canvas');
+      const ctx = canvas.getContext('2d');
+
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function setupCanvasDimensions() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      setupCanvasDimensions();
+
+      let lastWidth = width;
+      window.addEventListener('resize', () => {
+        if (Math.abs(window.innerWidth - lastWidth) > 20 || Math.abs(window.innerHeight - height) > 160) {
+          lastWidth = window.innerWidth;
+          setupCanvasDimensions();
+        }
+      });
+
+      const pointer = {
+        x: -9999,
+        y: -9999,
+        radius: width < 768 ? 110 : 145
+      };
+
+      window.addEventListener('mousemove', (e) => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+      }, { passive: true });
+
+      window.addEventListener('mouseleave', () => {
+        pointer.x = -9999;
+        pointer.y = -9999;
+      }, { passive: true });
+
+      window.addEventListener('touchmove', (e) => {
+        if (e.touches && e.touches.length > 0) {
+          pointer.x = e.touches[0].clientX;
+          pointer.y = e.touches[0].clientY;
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchend', () => {
+        setTimeout(() => {
+          pointer.x = -9999;
+          pointer.y = -9999;
+        }, 400);
+      }, { passive: true });
+
+      const isMobile = width < 768;
+      const particleCount = isMobile ? 35 : Math.min(Math.floor((width * height) / 14000), 85);
+      const linkDistance = isMobile ? 105 : 130;
+      const particles = [];
+
+      class Particle {
+        constructor() {
+          this.x = Math.random() * width;
+          this.y = Math.random() * height;
+          this.vx = (Math.random() - 0.5) * 0.65;
+          this.vy = (Math.random() - 0.5) * 0.65;
+          this.radius = Math.random() * 1.7 + 1;
+          const colors = ['rgba(0, 242, 254,', 'rgba(79, 172, 254,', 'rgba(139, 92, 246,'];
+          this.baseColor = colors[Math.floor(Math.random() * colors.length)];
+          this.alpha = Math.random() * 0.5 + 0.3;
+        }
+
+        update() {
+          this.x += this.vx;
+          this.y += this.vy;
+
+          if (this.x < 0 || this.x > width) this.vx *= -1;
+          if (this.y < 0 || this.y > height) this.vy *= -1;
+
+          const dx = pointer.x - this.x;
+          const dy = pointer.y - this.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+
+          if (dist < pointer.radius) {
+            const force = (pointer.radius - dist) / pointer.radius;
+            const angle = Math.atan2(dy, dx);
+            this.x -= Math.cos(angle) * force * 1.7;
+            this.y -= Math.sin(angle) * force * 1.7;
+          }
+        }
+
+        draw() {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+          ctx.fillStyle = `${this.baseColor} ${this.alpha})`;
+          ctx.fill();
+        }
+      }
+
+      for (let i = 0; i < particleCount; i++) {
+        particles.push(new Particle());
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < particles.length; i++) {
+          particles[i].update();
+          particles[i].draw();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+
+            if (dist < linkDistance) {
+              const alpha = (1 - dist / linkDistance) * 0.25;
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.strokeStyle = `rgba(0, 242, 254, ${alpha})`;
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+            }
+          }
+
+          const mdx = particles[i].x - pointer.x;
+          const mdy = particles[i].y - pointer.y;
+          const mdist = Math.sqrt(mdx * mdx + mdy * mdy);
+          if (mdist < pointer.radius) {
+            const mAlpha = (1 - mdist / pointer.radius) * 0.45;
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(pointer.x, pointer.y);
+            ctx.strokeStyle = `rgba(79, 172, 254, ${mAlpha})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+    })();
+
+    /* ====================================================================
+       2. 打字機動態副標題 (Typewriter Effect)
+       ==================================================================== */
+    (function initTypewriter() {
+      const phrases = [
+        "探索資訊技術與多媒體",
+        "著迷於系統效能與流程優化",
+        "喜歡動手實踐與解決問題"
+      ];
+      const targetElement = document.getElementById("typewriter-text");
+      
+      let phraseIdx = 0;
+      let charIdx = 0;
+      let isDeleting = false;
+      const typeSpeed = 85;
+      const deleteSpeed = 42;
+      const pauseDuration = 1850;
+
+      function tick() {
+        const currentPhrase = phrases[phraseIdx];
+
+        if (isDeleting) {
+          targetElement.textContent = currentPhrase.substring(0, charIdx - 1);
+          charIdx--;
+        } else {
+          targetElement.textContent = currentPhrase.substring(0, charIdx + 1);
+          charIdx++;
+        }
+
+        let currentDelay = isDeleting ? deleteSpeed : typeSpeed;
+
+        if (!isDeleting && charIdx === currentPhrase.length) {
+          currentDelay = pauseDuration;
+          isDeleting = true;
+        } else if (isDeleting && charIdx === 0) {
+          isDeleting = false;
+          phraseIdx = (phraseIdx + 1) % phrases.length;
+          currentDelay = 380;
+        }
+
+        setTimeout(tick, currentDelay);
+      }
+
+      tick();
+    })();
+
+    /* ====================================================================
+       3. 3D 滑鼠傾斜與流光卡片 (3D Tilt Cards)
+       ==================================================================== */
+    (function init3DTiltCards() {
+      const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (!supportsHover) return;
+
+      const cards = document.querySelectorAll('.tilt-card');
+
+      cards.forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+
+          card.style.setProperty('--mouse-x', `${x}px`);
+          card.style.setProperty('--mouse-y', `${y}px`);
+
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const percentX = (x - centerX) / centerX;
+          const percentY = (y - centerY) / centerY;
+
+          const maxRotate = 8;
+          const rotateX = -percentY * maxRotate;
+          const rotateY = percentX * maxRotate;
+
+          card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.015, 1.015, 1.015)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+        });
+      });
+    })();
+
+    /* ====================================================================
+       4. 互動式終端機小視窗 (Interactive Terminal — 同步 WORKFLOW_STORE)
+       ==================================================================== */
+    (function initInteractiveTerminal() {
+      const terminalInput = document.getElementById('terminal-input');
+      const terminalSendBtn = document.getElementById('terminal-send-btn');
+      const terminalHistory = document.getElementById('terminal-history');
+      const terminalBody = document.getElementById('terminal-body');
+      const chips = document.querySelectorAll('.cmd-chip');
+
+      const cmdHistory = [];
+      let historyIndex = -1;
+
+      const commands = {
+        help: () => `
+<div class="text-slate-300 space-y-1">
+  <p class="text-cyan-400 font-bold">可用指令清單 (COMMANDS):</p>
+  <p>  <span class="text-emerald-400 font-semibold">about</span>    - 顯示羅星宇個人簡介與自主學習歷程</p>
+  <p>  <span class="text-cyan-200 font-semibold">workflow</span> - 即時讀取 WORKFLOW_STORE 嚴格評分與階段增益數據</p>
+  <p>  <span class="text-cyan-300 font-semibold">traits</span>   - 查看三大核心特質與思維模式</p>
+  <p>  <span class="text-blue-300 font-semibold">skills</span>   - 檢視數位工具整合與技術探索方向</p>
+  <p>  <span class="text-purple-300 font-semibold">vision</span>   - 閱讀未來展望與發展願景</p>
+  <p>  <span class="text-amber-300 font-semibold">bedwars</span>  - 查詢興趣延伸：遊戲機制分析數據</p>
+  <p>  <span class="text-rose-400 font-semibold">clear</span>    - 清空終端機畫面</p>
+</div>`,
+
+        workflow: () => {
+          const totals = WORKFLOW_STORE.getWeightedTotals();
+          const currentMode = WORKFLOW_STORE.modes[WORKFLOW_STORE.state.activeMode];
+          const radarAvg = WORKFLOW_STORE.getRadarAverage(currentMode.scores);
+          const rows = WORKFLOW_STORE.stages.map(s => {
+            const diff = s.ai - s.manual;
+            const pct = ((diff / s.manual) * 100).toFixed(1);
+            return `<p>• <span class="text-slate-200">${s.title}</span>：手動 <span class="text-slate-400">${s.manual}</span> → AI 協作 <span class="text-cyan-300 font-bold">${s.ai}</span> <span class="text-emerald-400">(+${diff} / +${pct}%)</span></p>`;
+          }).join('');
+
+          return `
+<div class="text-slate-200 space-y-1.5 border-l-2 border-cyan-400 pl-3 text-xs">
+  <p class="text-cyan-300 font-bold">【WORKFLOW_STORE 即時同步報表 // 嚴格客觀打分】</p>
+  <p class="text-emerald-400">狀態：DATA SYNCED ｜ 當前儀表板模式：${currentMode.tag}</p>
+  <p>• 嚴格加權總分：純手動基準 <span class="text-slate-300 font-bold">${totals.manualAvg}</span> / 100 → AI 輔助工作流 <span class="text-cyan-300 font-bold">${totals.aiAvg}</span> / 100（淨提升 <span class="text-emerald-400 font-bold">+${totals.gain}</span> 分 / +${totals.pct}%）</p>
+  <p>• 四維雷達均分：<span class="text-purple-300 font-bold">${radarAvg}</span> / 100（自主探究 ${currentMode.scores.inquiry} / 除錯思維 ${currentMode.scores.debug} / 流程優化 ${currentMode.scores.optimize} / AI 整合 ${currentMode.scores.ai}）</p>
+  <div class="pt-1 space-y-1">${rows}</div>
+</div>`;
+        },
+
+        about: () => `
+<div class="text-slate-200 leading-relaxed space-y-2 border-l-2 border-cyan-400 pl-3">
+  <p class="text-cyan-300 font-bold">【關於羅星宇 · 君毅高中】</p>
+  <p>我是羅星宇，目前就讀於君毅高中。平時的我不僅是個學習者，更是一個喜歡動手實作的探索者。我對資訊科技、數位多媒體與遊戲機制抱有高度熱情，特別著迷於「如何透過參數與系統優化讓軟硬體運作更流暢」、「如何拆解遊戲機制以掌握最佳效率」，以及「如何運用程式碼打造出實用的軟體工具」。</p>
+  <p class="text-emerald-300">在課堂之外，我習慣自主鑽研感興趣的技術與工具。當遇到瓶頸時，比起被動等待解答，我更習慣主動上網查閱技術文件或運用 AI 協助分析問題核心，並透過一次次的「嘗試與除錯」，將抽象的想法轉化為具體成果。</p>
+</div>`,
+
+        traits: () => `
+<div class="text-slate-200 space-y-1.5 border-l-2 border-blue-400 pl-3">
+  <p class="text-blue-300 font-bold">【核心特質三維度】</p>
+  <p>01. <span class="text-cyan-300 font-semibold">自主探究與實作力：</span>不自我設限，願意為了解決問題從零自學新工具（例如透過人機協作完成專屬個人網站架設）。</p>
+  <p>02. <span class="text-blue-300 font-semibold">問題分析與除錯思維：</span>面對複雜情境具備耐心，能系統化拆解成因，找出最佳調校與優化方案。</p>
+  <p>03. <span class="text-purple-300 font-semibold">數位工具應用與整合：</span>善用現代 AI 工具與開發軟體輔助工作流程，提升執行效率與成果品質。</p>
+</div>`,
+
+        skills: () => `
+<div class="text-slate-200 space-y-1.5 border-l-2 border-emerald-400 pl-3">
+  <p class="text-emerald-300 font-bold">【技術探索與實作能力】</p>
+  <p>• <span class="text-cyan-300">前端網頁實作：</span>HTML5 Canvas 粒子繪圖、CSS3 3D Transform 動畫、SVG 數據統計視覺化、RWD 響應式設計</p>
+  <p>• <span class="text-blue-300">系統與流程優化：</span>軟硬體參數調校、問題根因拆解與系統化除錯（Debug）</p>
+  <p>• <span class="text-purple-300">人機協作開發：</span>善用現代 AI 工具輔助專案企劃、程式碼生成與嚴格迭代評估</p>
+</div>`,
+
+        vision: () => `
+<div class="text-slate-200 border-l-2 border-purple-400 pl-3">
+  <p class="text-purple-300 font-bold">【未來展望】</p>
+  <p>目前持續精進資訊素養與數位實作技能，期待未來在數位內容創作與軟體開發領域持續深耕，打造更多兼具實用性與創意的專案作品。</p>
+</div>`,
+
+        bedwars: () => `
+<div class="text-slate-300 space-y-1.5 border-l-2 border-[#FFAA00] pl-3 text-xs">
+  <p class="text-[#FFAA00] font-bold">【興趣延伸 // Hypixel Bedwars 機制與效率拆解】</p>
+  <p>• 本人大號：<span style="color:#FFAA00;">[MVP</span><span style="color:#FF55FF;">++</span><span style="color:#FFAA00;">] 2Sena</span> ｜ 等級 <span class="text-[#55FF55]">[452✦]</span> ｜ 勝場 2,923 ｜ 最終擊殺 8,329 (FKDR 1.14) ｜ 拆床 4,867 (BBLR 0.65)</p>
+  <p>• 帶打紀錄：<span style="color:#FFAA00;">[MVP</span><span style="color:#FF5555;">++</span><span style="color:#FFAA00;">] Viation</span> (93☆ · FKDR 17.5 · W/L 10.8) / <span style="color:#FFAA00;">[MVP</span><span style="color:#55FFFF;">++</span><span style="color:#FFAA00;">] MR_Johku</span> (395☆ · 171 Ranks Gifted) / <span style="color:#55FFFF;">[MVP</span><span style="color:#00AA00;">+</span><span style="color:#55FFFF;">] Unrepair</span> (174☆ · 3,843 拆床) / <span style="color:#FFAA00;">[MVP</span><span style="color:#FF5555;">++</span><span style="color:#FFAA00;">] naibai_ovo [</span><span style="color:#FF5555;">❤</span><span style="color:#FFAA00;">]</span> (大廳 168.82 級 · 3.84M 人品值)</p>
+</div>`,
+
+        clear: () => {
+          terminalHistory.innerHTML = '';
+          return null;
+        }
+      };
+
+      function escapeHtml(text) {
+        const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+        return text.replace(/[&<>"']/g, m => map[m]);
+      }
+
+      function executeCommand(rawCmd) {
+        const cmd = rawCmd.trim().toLowerCase();
+        if (!cmd) return;
+
+        cmdHistory.push(cmd);
+        historyIndex = cmdHistory.length;
+
+        const logEntry = document.createElement('div');
+        logEntry.className = 'space-y-1.5';
+
+        const promptLine = document.createElement('div');
+        promptLine.className = 'flex items-center gap-2 text-emerald-400';
+        promptLine.innerHTML = `<span class="text-slate-400">luo@junyi-tech:~$</span> <span class="font-bold text-white">${escapeHtml(cmd)}</span>`;
+        logEntry.appendChild(promptLine);
+
+        if (commands[cmd]) {
+          const result = commands[cmd]();
+          if (result) {
+            const resultLine = document.createElement('div');
+            resultLine.innerHTML = result;
+            logEntry.appendChild(resultLine);
+            terminalHistory.appendChild(logEntry);
+          }
+        } else {
+          const errorLine = document.createElement('div');
+          errorLine.className = 'text-rose-400';
+          errorLine.textContent = `zsh: command not found: ${cmd}。請輸入 'help' 查看可用指令。`;
+          logEntry.appendChild(errorLine);
+          terminalHistory.appendChild(logEntry);
+        }
+
+        terminalBody.scrollTop = terminalBody.scrollHeight;
+      }
+
+      terminalInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const val = terminalInput.value;
+          terminalInput.value = '';
+          executeCommand(val);
+        } else if (e.key === 'ArrowUp') {
+          if (cmdHistory.length > 0 && historyIndex > 0) {
+            e.preventDefault();
+            historyIndex--;
+            terminalInput.value = cmdHistory[historyIndex];
+          }
+        } else if (e.key === 'ArrowDown') {
+          if (historyIndex < cmdHistory.length - 1) {
+            e.preventDefault();
+            historyIndex++;
+            terminalInput.value = cmdHistory[historyIndex];
+          } else {
+            historyIndex = cmdHistory.length;
+            terminalInput.value = '';
+          }
+        }
+      });
+
+      if (terminalSendBtn) {
+        terminalSendBtn.addEventListener('click', () => {
+          const val = terminalInput.value;
+          terminalInput.value = '';
+          executeCommand(val);
+        });
+      }
+
+      chips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          const cmd = chip.getAttribute('data-cmd');
+          executeCommand(cmd);
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>
