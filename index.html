@@ -221,14 +221,55 @@
       }
     }
 
-    /* 純觸控螢幕（iOS / Android）原生按壓微縮回饋 */
+    /* 純觸控螢幕（iOS / Android）原生按壓微縮回饋，並釋放 will-change VRAM */
     @media (hover: none) and (pointer: coarse) {
       .tilt-card {
         transform: none !important;
+        will-change: auto !important;
         transition: transform 0.15s ease, border-color 0.2s ease;
       }
       .tilt-card:active {
         transform: scale(0.985) !important;
+      }
+    }
+
+    /* ====================================================================
+       行動端（iOS / Android <= 768px）GPU 渲染與滑動流暢度深度優化
+       - 維持完全一致的視覺色彩與排版，消除即時毛玻璃與大面積濾鏡掉幀
+       ==================================================================== */
+    @media (max-width: 768px) {
+      .glass-panel,
+      header,
+      #mobile-backdrop,
+      #mobile-drawer,
+      #back-to-top,
+      .terminal-shell {
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+      }
+
+      .glass-panel {
+        background-color: rgba(13, 21, 39, 0.94) !important;
+      }
+
+      header {
+        background-color: rgba(10, 15, 29, 0.96) !important;
+      }
+
+      /* 將高耗能大面積 blur-3xl 改為等價徑向漸層，消除手機 GPU 過度繪製 */
+      .mobile-glow-orb {
+        filter: none !important;
+        background: radial-gradient(circle, rgba(0, 242, 254, 0.14) 0%, transparent 70%) !important;
+      }
+      .mobile-glow-orb-purple {
+        filter: none !important;
+        background: radial-gradient(circle, rgba(139, 92, 246, 0.14) 0%, transparent 70%) !important;
+      }
+
+      /* 螢幕外長頁面區塊啟用延遲渲染，大幅提升捲動幀率 */
+      main > section:not(#hero) {
+        content-visibility: auto;
+        contain-intrinsic-size: 1px 650px;
       }
     }
 
@@ -296,8 +337,8 @@
   <div class="fixed inset-0 cyber-grid-bg pointer-events-none z-0"></div>
 
   <!-- 環境霓虹光暈 -->
-  <div class="fixed top-10 left-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none z-0 animate-pulse-slow"></div>
-  <div class="fixed bottom-12 right-1/4 w-80 sm:w-[28rem] h-80 sm:h-[28rem] bg-purple-600/10 rounded-full blur-3xl pointer-events-none z-0 animate-pulse-slow"></div>
+  <div class="mobile-glow-orb fixed top-10 left-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none z-0 animate-pulse-slow"></div>
+  <div class="mobile-glow-orb-purple fixed bottom-12 right-1/4 w-80 sm:w-[28rem] h-80 sm:h-[28rem] bg-purple-600/10 rounded-full blur-3xl pointer-events-none z-0 animate-pulse-slow"></div>
 
   <!-- ====================================================================
        頂部固定導覽列 + 霓虹漸層閱讀進度條 (Scroll Progress Bar)
@@ -356,9 +397,9 @@
       </div>
     </div>
 
-    <!-- 頂部霓虹漸層閱讀進度條 -->
+    <!-- 頂部霓虹漸層閱讀進度條（GPU transform: scaleX 加速） -->
     <div class="w-full h-[2.5px] bg-slate-900/90 overflow-hidden">
-      <div id="scroll-progress-bar" class="h-full w-0 bg-gradient-to-r from-[#00f2fe] via-[#4facfe] to-[#8b5cf6] shadow-[0_0_10px_rgba(0,242,254,0.8)] transition-[width] duration-75 ease-out"></div>
+      <div id="scroll-progress-bar" class="h-full w-full origin-left scale-x-0 bg-gradient-to-r from-[#00f2fe] via-[#4facfe] to-[#8b5cf6] shadow-[0_0_10px_rgba(0,242,254,0.8)] will-change-transform"></div>
     </div>
   </header>
 
@@ -597,7 +638,7 @@
             <div class="mt-3.5 rounded-xl bg-slate-950/90 border border-slate-800/90 p-3 font-mono text-xs space-y-2">
               <div class="flex items-center justify-between text-[11px]">
                 <span id="core-mode-tag" class="text-cyan-400 font-bold">[MODE 01] 系統參數調校 & 效能優化</span>
-                <span class="text-slate-400">工作流均分: <strong id="core-workflow-avg" class="text-cyan-300">80.5</strong> / 100</span>
+                <span class="text-slate-400">工作流均分: <strong id="core-workflow-avg" class="text-cyan-300">81.0</strong> / 100</span>
               </div>
               <p id="core-mode-cmd" class="text-emerald-300/95 text-[11px] truncate">
                 $ sysctl --optimize --profile=junyi-exploration --strict-score
@@ -643,7 +684,7 @@
           
           <!-- 左側（7 欄）：兩段完整核心自介短文 -->
           <div class="lg:col-span-7 rounded-2xl glass-panel border border-cyan-500/25 p-6 sm:p-9 flex flex-col justify-center space-y-6 shadow-xl relative overflow-hidden">
-            <div class="absolute -left-10 -top-10 w-36 h-36 bg-cyan-500/10 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="mobile-glow-orb absolute -left-10 -top-10 w-36 h-36 bg-cyan-500/10 rounded-full blur-2xl pointer-events-none"></div>
 
             <div class="flex items-center gap-3 pb-3 border-b border-slate-800/80">
               <div class="w-10 h-10 rounded-xl bg-cyan-950/80 border border-cyan-500/40 flex items-center justify-center text-cyan-300 shrink-0">
@@ -880,7 +921,7 @@
             <div class="rounded-2xl bg-slate-950/75 border border-cyan-500/35 p-4 flex items-center justify-between shadow-lg shadow-cyan-950/40">
               <div>
                 <span class="text-[11px] text-cyan-400 block">AI 輔助工作流加權總分</span>
-                <span id="stat-total-ai" class="text-2xl sm:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-purple-400">80.5</span>
+                <span id="stat-total-ai" class="text-2xl sm:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-purple-400">81.0</span>
                 <span class="text-xs text-slate-500">/ 100</span>
               </div>
               <span class="w-10 h-10 rounded-xl bg-cyan-950/85 border border-cyan-400/40 flex items-center justify-center text-cyan-300">
@@ -891,8 +932,8 @@
             <div class="rounded-2xl bg-slate-950/75 border border-emerald-500/35 p-4 flex items-center justify-between">
               <div>
                 <span class="text-[11px] text-emerald-400 block">人機協作淨效率增益</span>
-                <span id="stat-total-gain" class="text-2xl sm:text-3xl font-black text-emerald-300">+16.2</span>
-                <span id="stat-total-pct" class="text-xs text-emerald-400/80 ml-1">(+25.2%)</span>
+                <span id="stat-total-gain" class="text-2xl sm:text-3xl font-black text-emerald-300">+16.7</span>
+                <span id="stat-total-pct" class="text-xs text-emerald-400/80 ml-1">(+26.0%)</span>
               </div>
               <span class="w-10 h-10 rounded-xl bg-emerald-950/85 border border-emerald-400/40 flex items-center justify-center text-emerald-300">
                 <i class="fa-solid fa-arrow-trend-up"></i>
@@ -1055,7 +1096,7 @@
         </div>
 
         <!-- 終端機外框 -->
-        <div class="rounded-2xl border border-cyan-500/35 bg-[#070b14]/92 shadow-2xl shadow-cyan-950/80 overflow-hidden font-mono text-sm relative" style="-webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);">
+        <div class="terminal-shell rounded-2xl border border-cyan-500/35 bg-[#070b14]/92 shadow-2xl shadow-cyan-950/80 overflow-hidden font-mono text-sm relative" style="-webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);">
           
           <!-- 視窗標題列 -->
           <div class="bg-slate-900/90 px-4 py-3 border-b border-cyan-500/20 flex items-center justify-between select-none">
@@ -1125,7 +1166,7 @@
         
         <div class="relative rounded-3xl bg-gradient-to-r from-cyan-950/45 via-slate-900/85 to-purple-950/45 border border-cyan-500/30 p-8 sm:p-12 overflow-hidden shadow-2xl glass-panel">
           
-          <div class="absolute -top-24 -right-24 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="mobile-glow-orb-purple absolute -top-24 -right-24 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
           <div class="relative z-10 flex flex-col items-center text-center">
             
@@ -1183,8 +1224,8 @@
 
         <!-- 1. 本人大號置頂全寬旗艦卡片：[MVP++] 2Sena -->
         <div class="tilt-card rounded-3xl glass-panel border border-[#FFAA00]/45 p-6 sm:p-8 shadow-2xl shadow-amber-950/30 relative overflow-hidden">
-          <div class="absolute -right-16 -top-16 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
-          <div class="absolute -left-16 -bottom-16 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="mobile-glow-orb absolute -right-16 -top-16 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="mobile-glow-orb-purple absolute -left-16 -bottom-16 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
           <!-- 頂部稱號與等級列 -->
           <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-800/90">
@@ -1599,7 +1640,7 @@
         },
         ai: {
           tag: '[MODE 02] 程式實作 & AI 輔助開發流',
-          cmd: '$ ai-workflow --sync-store --calibrate=strict --gain=+16.2',
+          cmd: '$ ai-workflow --sync-store --calibrate=strict --gain=+16.7',
           linkedStage: 'stage2',
           scores: { inquiry: 78, debug: 79, optimize: 81, ai: 85 }
         },
@@ -1611,7 +1652,7 @@
         }
       },
 
-      // 四階段嚴格評分明細（加權均分：純手動 64.3 -> AI 協作 80.5，增益 +16.2）
+      // 四階段嚴格評分明細（納入最新手機端 GPU 優化與 GitHub Pages 部署：純手動 64.3 -> AI 協作 81.0，增益 +16.7）
       stages: [
         {
           id: 'stage1',
@@ -1639,23 +1680,23 @@
           id: 'stage3',
           shortLabel: '03 RWD 適配',
           code: 'STAGE 03 // WEIGHT 25%',
-          title: '階段 03｜RWD 跨裝置響應適配',
+          title: '階段 03｜RWD 跨裝置與行動端適配',
           weight: 0.25,
           manual: 62,
-          ai: 79,
-          evidence: '導入 iOS/Android 安全區域邊距（env safe-area）、100dvh 動態視窗高度與 44px+ 觸控熱區。',
-          deduction: '完成 iOS/Android 安全區域與斷點適配，但極端螢幕尺寸邊界測試經驗仍可再累積。'
+          ai: 80,
+          evidence: '導入 iOS/Android 安全區域邊距（safe-area）、100dvh 動態視窗高度、44px+ 觸控熱區與 16px 防縮放輸入框。',
+          deduction: '完成主流 iOS 與 Android 手機版面及安全區域適配，但多數螢幕尺寸仍以電腦開發者工具模擬測試為主，實機覆蓋範圍尚有限，故評為 80 分。'
         },
         {
           id: 'stage4',
-          shortLabel: '04 除錯調校',
+          shortLabel: '04 除錯部署',
           code: 'STAGE 04 // WEIGHT 25%',
-          title: '階段 04｜除錯排解與效能調校',
+          title: '階段 04｜效能調校、除錯與雲端部署',
           weight: 0.25,
           manual: 71,
-          ai: 84,
-          evidence: '透過 DevTools 控制變因排查跑位與中鍵捲動干擾（overflow-x: clip），並優化行動端粒子數量。',
-          deduction: '善用 DevTools 控制變因排查跑位與效能瓶頸，但自動化測試工具尚未導入。'
+          ai: 85,
+          evidence: '完成手機端 GPU 毛玻璃與 Canvas DPR 降載優化、修正中鍵捲動（overflow-x: clip），並透過 Git 與 GitHub Pages 成功部署公開上線。',
+          deduction: '能運用 DevTools 控制變因排查行動端掉幀並完成雲端上線，但尚未導入自動化測試腳本，故核定 85 分。'
         }
       ],
 
@@ -1800,7 +1841,6 @@
         const view = this.state.chartView;
         const selectedId = this.state.selectedStageId;
         const baseY = 230;
-        const chartHeight = 200; // 0~100 對應 y=230~30 (每 1 分 = 2px)
         const colCenters = [118, 248, 378, 508];
 
         let barsHtml = '';
@@ -2020,7 +2060,7 @@
     })();
 
     /* ====================================================================
-       0. 頂部閱讀進度條 (Scroll Progress Bar)、手機版抽屜選單 & 回到頂部
+       0. 頂部閱讀進度條 (GPU transform: scaleX)、手機版抽屜選單 & 回到頂部
        ==================================================================== */
     (function initScrollAndNav() {
       const progressBar = document.getElementById('scroll-progress-bar');
@@ -2030,13 +2070,14 @@
       const navLinks = document.querySelectorAll('.mobile-nav-link');
       const backToTopBtn = document.getElementById('back-to-top');
       let isOpen = false;
+      let scrollTicking = false;
 
-      function handleScroll() {
+      function updateScrollUI() {
         const scrollTop = window.scrollY || document.documentElement.scrollTop;
         const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
         if (progressBar && docHeight > 0) {
-          const progress = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
-          progressBar.style.width = `${progress}%`;
+          const ratio = Math.min(1, Math.max(0, scrollTop / docHeight));
+          progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
         }
 
         if (backToTopBtn) {
@@ -2046,10 +2087,18 @@
             backToTopBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
           }
         }
+        scrollTicking = false;
+      }
+
+      function handleScroll() {
+        if (!scrollTicking) {
+          requestAnimationFrame(updateScrollUI);
+          scrollTicking = true;
+        }
       }
 
       window.addEventListener('scroll', handleScroll, { passive: true });
-      handleScroll();
+      updateScrollUI();
 
       if (backToTopBtn) {
         backToTopBtn.addEventListener('click', () => {
@@ -2106,20 +2155,28 @@
     })();
 
     /* ====================================================================
-       1. CANVAS 科技粒子網絡背景 (HTML5 Canvas Particles)
+       1. CANVAS 科技粒子網絡背景 (HTML5 Canvas Particles — 行動端效能深度調校)
        ==================================================================== */
     (function initParticleSystem() {
       const canvas = document.getElementById('bg-canvas');
+      if (!canvas) return;
       const ctx = canvas.getContext('2d');
 
       let width = window.innerWidth;
       let height = window.innerHeight;
-      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let isMobile = width < 768;
+      // 手機端最高渲染倍率限制為 1.25，避免 3x 高分屏造成 9 倍運算負擔
+      let dpr = isMobile
+        ? Math.min(window.devicePixelRatio || 1, 1.25)
+        : Math.min(window.devicePixelRatio || 1, 2);
 
       function setupCanvasDimensions() {
         width = window.innerWidth;
         height = window.innerHeight;
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        isMobile = width < 768;
+        dpr = isMobile
+          ? Math.min(window.devicePixelRatio || 1, 1.25)
+          : Math.min(window.devicePixelRatio || 1, 2);
         canvas.width = width * dpr;
         canvas.height = height * dpr;
         canvas.style.width = `${width}px`;
@@ -2129,55 +2186,49 @@
 
       setupCanvasDimensions();
 
+      // 僅在螢幕寬度改變或旋轉翻轉時重建畫布，避免手機瀏覽器網址列伸縮掉幀
       let lastWidth = width;
+      let lastHeight = height;
       window.addEventListener('resize', () => {
-        if (Math.abs(window.innerWidth - lastWidth) > 20 || Math.abs(window.innerHeight - height) > 160) {
+        if (Math.abs(window.innerWidth - lastWidth) > 20 || Math.abs(window.innerHeight - lastHeight) > 220) {
           lastWidth = window.innerWidth;
+          lastHeight = window.innerHeight;
           setupCanvasDimensions();
         }
-      });
+      }, { passive: true });
 
+      const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
       const pointer = {
         x: -9999,
         y: -9999,
-        radius: width < 768 ? 110 : 145
+        radius: isMobile ? 100 : 145
       };
 
-      window.addEventListener('mousemove', (e) => {
-        pointer.x = e.clientX;
-        pointer.y = e.clientY;
-      }, { passive: true });
+      if (hasFinePointer) {
+        window.addEventListener('mousemove', (e) => {
+          pointer.x = e.clientX;
+          pointer.y = e.clientY;
+        }, { passive: true });
 
-      window.addEventListener('mouseleave', () => {
-        pointer.x = -9999;
-        pointer.y = -9999;
-      }, { passive: true });
-
-      window.addEventListener('touchmove', (e) => {
-        if (e.touches && e.touches.length > 0) {
-          pointer.x = e.touches[0].clientX;
-          pointer.y = e.touches[0].clientY;
-        }
-      }, { passive: true });
-
-      window.addEventListener('touchend', () => {
-        setTimeout(() => {
+        window.addEventListener('mouseleave', () => {
           pointer.x = -9999;
           pointer.y = -9999;
-        }, 400);
-      }, { passive: true });
+        }, { passive: true });
+      }
 
-      const isMobile = width < 768;
-      const particleCount = isMobile ? 35 : Math.min(Math.floor((width * height) / 14000), 85);
-      const linkDistance = isMobile ? 105 : 130;
+      const particleCount = isMobile ? 22 : Math.min(Math.floor((width * height) / 14000), 80);
+      const linkDistance = isMobile ? 95 : 130;
+      const linkDistSq = linkDistance * linkDistance;
+      const pointerRadSq = pointer.radius * pointer.radius;
       const particles = [];
 
       class Particle {
         constructor() {
           this.x = Math.random() * width;
           this.y = Math.random() * height;
-          this.vx = (Math.random() - 0.5) * 0.65;
-          this.vy = (Math.random() - 0.5) * 0.65;
+          const speedScale = isMobile ? 0.45 : 0.65;
+          this.vx = (Math.random() - 0.5) * speedScale;
+          this.vy = (Math.random() - 0.5) * speedScale;
           this.radius = Math.random() * 1.7 + 1;
           const colors = ['rgba(0, 242, 254,', 'rgba(79, 172, 254,', 'rgba(139, 92, 246,'];
           this.baseColor = colors[Math.floor(Math.random() * colors.length)];
@@ -2191,15 +2242,17 @@
           if (this.x < 0 || this.x > width) this.vx *= -1;
           if (this.y < 0 || this.y > height) this.vy *= -1;
 
-          const dx = pointer.x - this.x;
-          const dy = pointer.y - this.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (hasFinePointer) {
+            const dx = pointer.x - this.x;
+            const dy = pointer.y - this.y;
+            const distSq = dx * dx + dy * dy;
 
-          if (dist < pointer.radius) {
-            const force = (pointer.radius - dist) / pointer.radius;
-            const angle = Math.atan2(dy, dx);
-            this.x -= Math.cos(angle) * force * 1.7;
-            this.y -= Math.sin(angle) * force * 1.7;
+            if (distSq < pointerRadSq && distSq > 1) {
+              const dist = Math.sqrt(distSq);
+              const force = (pointer.radius - dist) / pointer.radius;
+              this.x -= (dx / dist) * force * 1.7;
+              this.y -= (dy / dist) * force * 1.7;
+            }
           }
         }
 
@@ -2215,7 +2268,17 @@
         particles.push(new Particle());
       }
 
-      function animate() {
+      // 手機高刷螢幕節流至 ~35fps 省電不發熱，桌機維持 60fps
+      let lastFrameTime = 0;
+      const frameInterval = isMobile ? 28 : 16;
+
+      function animate(timestamp) {
+        requestAnimationFrame(animate);
+
+        if (document.hidden) return;
+        if (timestamp - lastFrameTime < frameInterval) return;
+        lastFrameTime = timestamp;
+
         ctx.clearRect(0, 0, width, height);
 
         for (let i = 0; i < particles.length; i++) {
@@ -2225,37 +2288,37 @@
           for (let j = i + 1; j < particles.length; j++) {
             const dx = particles[i].x - particles[j].x;
             const dy = particles[i].y - particles[j].y;
-            const dist = Math.sqrt(dx * dx + dy * dy);
+            const distSq = dx * dx + dy * dy;
 
-            if (dist < linkDistance) {
-              const alpha = (1 - dist / linkDistance) * 0.25;
+            if (distSq < linkDistSq) {
+              const alpha = (1 - distSq / linkDistSq) * 0.25;
               ctx.beginPath();
               ctx.moveTo(particles[i].x, particles[i].y);
               ctx.lineTo(particles[j].x, particles[j].y);
-              ctx.strokeStyle = `rgba(0, 242, 254, ${alpha})`;
+              ctx.strokeStyle = `rgba(0, 242, 254, ${alpha.toFixed(3)})`;
               ctx.lineWidth = 0.8;
               ctx.stroke();
             }
           }
 
-          const mdx = particles[i].x - pointer.x;
-          const mdy = particles[i].y - pointer.y;
-          const mdist = Math.sqrt(mdx * mdx + mdy * mdy);
-          if (mdist < pointer.radius) {
-            const mAlpha = (1 - mdist / pointer.radius) * 0.45;
-            ctx.beginPath();
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(pointer.x, pointer.y);
-            ctx.strokeStyle = `rgba(79, 172, 254, ${mAlpha})`;
-            ctx.lineWidth = 1;
-            ctx.stroke();
+          if (hasFinePointer) {
+            const mdx = particles[i].x - pointer.x;
+            const mdy = particles[i].y - pointer.y;
+            const mDistSq = mdx * mdx + mdy * mdy;
+            if (mDistSq < pointerRadSq) {
+              const mAlpha = (1 - mDistSq / pointerRadSq) * 0.45;
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(pointer.x, pointer.y);
+              ctx.strokeStyle = `rgba(79, 172, 254, ${mAlpha.toFixed(3)})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
           }
         }
-
-        requestAnimationFrame(animate);
       }
 
-      animate();
+      requestAnimationFrame(animate);
     })();
 
     /* ====================================================================
@@ -2268,6 +2331,7 @@
         "喜歡動手實踐與解決問題"
       ];
       const targetElement = document.getElementById("typewriter-text");
+      if (!targetElement) return;
       
       let phraseIdx = 0;
       let charIdx = 0;
@@ -2305,7 +2369,7 @@
     })();
 
     /* ====================================================================
-       3. 3D 滑鼠傾斜與流光卡片 (3D Tilt Cards)
+       3. 3D 滑鼠傾斜與流光卡片 (3D Tilt Cards — 僅限滑鼠指標裝置)
        ==================================================================== */
     (function init3DTiltCards() {
       const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -2349,6 +2413,8 @@
       const terminalHistory = document.getElementById('terminal-history');
       const terminalBody = document.getElementById('terminal-body');
       const chips = document.querySelectorAll('.cmd-chip');
+
+      if (!terminalInput || !terminalHistory || !terminalBody) return;
 
       const cmdHistory = [];
       let historyIndex = -1;
@@ -2405,7 +2471,7 @@
 <div class="text-slate-200 space-y-1.5 border-l-2 border-emerald-400 pl-3">
   <p class="text-emerald-300 font-bold">【技術探索與實作能力】</p>
   <p>• <span class="text-cyan-300">前端網頁實作：</span>HTML5 Canvas 粒子繪圖、CSS3 3D Transform 動畫、SVG 數據統計視覺化、RWD 響應式設計</p>
-  <p>• <span class="text-blue-300">系統與流程優化：</span>軟硬體參數調校、問題根因拆解與系統化除錯（Debug）</p>
+  <p>• <span class="text-blue-300">系統與流程優化：</span>軟硬體參數調校、行動端 GPU 渲染降載、問題根因拆解與系統化除錯（Debug）</p>
   <p>• <span class="text-purple-300">人機協作開發：</span>善用現代 AI 工具輔助專案企劃、程式碼生成與嚴格迭代評估</p>
 </div>`,
 
